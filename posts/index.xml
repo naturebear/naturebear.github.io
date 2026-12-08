@@ -4,7 +4,15 @@
         <link>http://localhost:1313/posts/</link>
         <description>所有文章 | natural site</description>
         <generator>Hugo -- gohugo.io</generator><language>zh-CN</language><managingEditor>edsiward100@163.com (ziran)</managingEditor>
-            <webMaster>edsiward100@163.com (ziran)</webMaster><lastBuildDate>Sun, 07 Jul 2024 16:54:50 &#43;0800</lastBuildDate><atom:link href="http://localhost:1313/posts/" rel="self" type="application/rss+xml" /><item>
+            <webMaster>edsiward100@163.com (ziran)</webMaster><lastBuildDate>Tue, 08 Dec 2026 00:00:00 &#43;0000</lastBuildDate><atom:link href="http://localhost:1313/posts/" rel="self" type="application/rss+xml" /><item>
+    <title>Matt Pocock Skills 实战：从需求澄清到开发复盘</title>
+    <link>http://localhost:1313/matt-pocock-skills/</link>
+    <pubDate>Tue, 08 Dec 2026 00:00:00 &#43;0000</pubDate><author>
+        <name>ziran</name>
+    </author><guid>http://localhost:1313/matt-pocock-skills/</guid>
+    <description><![CDATA[<p>给团队做一个设备借用工具，需求看起来只有一句话：「大家可以预订相机和投影仪。」可一旦准备开工，就会碰到具体的问题。上一单 11 点结束，下一单能不能 11 点开始？两个人同时申请同一台相机，谁能借到？取消后，这段时间何时重新开放？</p>
+<p>Matt Pocock Skills 把需求追问、测试驱动开发、代码评审等工程实践写成 Agent 可以调用的工作步骤。本文用「团队设备借用工具」串起一次开发过程，看看每个阶段该用什么技能、需要提供什么信息，以及怎样判断可以进入下一步。 <a href="https://github.com/mattpocock/skills/blob/main/README.md#reference" target="_blank" rel="noopener noreferrer">官方技能列表</a></p>]]></description>
+</item><item>
     <title>LLM Windows 部署 Qwen</title>
     <link>http://localhost:1313/llm-windows%E9%83%A8%E7%BD%B2qwen/</link>
     <pubDate>Sun, 07 Jul 2024 16:54:50 &#43;0800</pubDate><author>

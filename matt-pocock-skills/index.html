@@ -1,0 +1,680 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noodp" /><title>Matt Pocock Skills 实战：从需求澄清到开发复盘 - natural site</title><meta name="Description" content="💻 📙 🎱 🛹 🎯 🎦 🏝️"><meta property="og:url" content="http://localhost:1313/matt-pocock-skills/">
+  <meta property="og:site_name" content="natural site">
+  <meta property="og:title" content="Matt Pocock Skills 实战：从需求澄清到开发复盘">
+  <meta property="og:description" content="给团队做一个设备借用工具，需求看起来只有一句话：「大家可以预订相机和投影仪。」可一旦准备开工，就会碰到具体的问题。上一单 11 点结束，下一单能不能 11 点开始？两个人同时申请同一台相机，谁能借到？取消后，这段时间何时重新开放？
+Matt Pocock Skills 把需求追问、测试驱动开发、代码评审等工程实践写成 Agent 可以调用的工作步骤。本文用「团队设备借用工具」串起一次开发过程，看看每个阶段该用什么技能、需要提供什么信息，以及怎样判断可以进入下一步。 官方技能列表">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="posts">
+    <meta property="article:published_time" content="2026-12-08T00:00:00+00:00">
+    <meta property="article:modified_time" content="2026-12-08T00:00:00+00:00">
+    <meta property="article:tag" content="AI">
+    <meta property="article:tag" content="Codex">
+    <meta property="article:tag" content="Matt Pocock">
+    <meta property="article:tag" content="TDD">
+    <meta property="og:image" content="http://localhost:1313/imgs/%E6%A4%B0%E5%AD%90%E6%A0%91.svg">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="http://localhost:1313/imgs/%E6%A4%B0%E5%AD%90%E6%A0%91.svg">
+  <meta name="twitter:title" content="Matt Pocock Skills 实战：从需求澄清到开发复盘">
+  <meta name="twitter:description" content="给团队做一个设备借用工具，需求看起来只有一句话：「大家可以预订相机和投影仪。」可一旦准备开工，就会碰到具体的问题。上一单 11 点结束，下一单能不能 11 点开始？两个人同时申请同一台相机，谁能借到？取消后，这段时间何时重新开放？
+Matt Pocock Skills 把需求追问、测试驱动开发、代码评审等工程实践写成 Agent 可以调用的工作步骤。本文用「团队设备借用工具」串起一次开发过程，看看每个阶段该用什么技能、需要提供什么信息，以及怎样判断可以进入下一步。 官方技能列表">
+<meta name="application-name" content="natural site">
+<meta name="apple-mobile-web-app-title" content="natural site">
+
+<meta name="theme-color" content="#f8f8f8"><meta name="msapplication-TileColor" content="#da532c"><link rel="icon" href="/imgs/stars/solar-system.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5">
+
+<link rel="canonical" href="http://localhost:1313/matt-pocock-skills/" /><link rel="prev" href="http://localhost:1313/llm-windows%E9%83%A8%E7%BD%B2qwen/" />
+<link rel="stylesheet" href="/css/main.min.css"><link rel="stylesheet" href="/css/style.min.css"><script type="application/ld+json">{"@context": "https://schema.org","@type": "BlogPosting",
+        "headline": "Matt Pocock Skills 实战：从需求澄清到开发复盘",
+        "inLanguage": "zh-CN",
+        "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "http://localhost:1313/matt-pocock-skills/"
+        },"genre": "posts","keywords":["AI","Codex","Matt Pocock","TDD"],"wordcount":  5812 ,
+        "url": "http://localhost:1313/matt-pocock-skills/","datePublished": "2026-12-08T00:00:00+00:00","dateModified": "2026-12-08T00:00:00+00:00","publisher": {
+            "@type": "Organization",
+            "name": ""},"author": {
+                "@type": "Person",
+                "name": "ziran",
+                "url": "/"
+            },"description": ""
+    }</script></head>
+
+
+<body data-instant-intensity="viewport" ><script type="text/javascript">
+        function setTheme(theme) {
+          document.body.setAttribute('theme', theme); 
+          document.documentElement.className = theme;
+          document.documentElement.style.setProperty('color-scheme', theme === 'light' ? 'light' : 'dark');
+          if (theme === 'light') {
+            document.documentElement.classList.remove('tw-dark')
+          } else {
+            document.documentElement.classList.add('tw-dark')
+          }
+          window.theme = theme;   
+          window.isDark = window.theme !== 'light' 
+        }
+        function saveTheme(theme) {window.localStorage && localStorage.setItem('theme', theme);}
+        function getMeta(metaName) {const metas = document.getElementsByTagName('meta'); for (let i = 0; i < metas.length; i++) if (metas[i].getAttribute('name') === metaName) return metas[i]; return '';}
+        if (window.localStorage && localStorage.getItem('theme')) {
+            let theme = localStorage.getItem('theme');
+            if (theme === 'light' || theme === 'dark') {
+            setTheme(theme);
+            } else {
+                if ((window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                    setTheme('dark');
+                } else {
+                    setTheme('light');
+                }
+            }
+         } else { 
+            if ('auto' === 'light' || 'auto' === 'dark') 
+                setTheme('auto'), saveTheme('auto'); 
+            else saveTheme('auto'), window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? setTheme('dark') : setTheme('light');
+        }
+        let metaColors = {'light': '#f8f8f8','dark': '#161b22'}
+        getMeta('theme-color').content = metaColors[document.body.getAttribute('theme')];
+        window.switchThemeEventSet = new Set()
+    </script>
+    <div id="back-to-top"></div>
+    <div id="mask"></div><div class="wrapper"><header class="desktop print:!tw-hidden" id="header-desktop">
+    <div class="header-wrapper">
+        <div class="header-title">
+            <a href="/" title="natural site"><img class="logo"  src="/imgs/stars/earth.png"    height="36" width="36">主页</a>
+        </div>
+        <div class="menu">
+            <div class="menu-inner"><a class="menu-item"
+                    href="/posts/"  title="文章" > 文章 </a><a class="menu-item"
+                    href="/tags/"  title="标签" > 标签 </a><a class="menu-item"
+                    href="/categories/"  title="分类" > 分类 </a><span class="menu-item delimiter"></span><span class="menu-item search" id="search-desktop">
+                    <input type="text"
+                        placeholder="搜索文章标题或内容..."
+                        id="search-input-desktop">
+                    <button class="search-button search-toggle" id="search-toggle-desktop" title="搜索">
+                        <svg class="icon"
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg>
+                    </button>
+                    <button class="search-button search-clear" id="search-clear-desktop" title="清空">
+                        <svg class="icon"
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M256 8C119 8 8 119 8 256s111 248 248 248 248-111 248-248S393 8 256 8zm121.6 313.1c4.7 4.7 4.7 12.3 0 17L338 377.6c-4.7 4.7-12.3 4.7-17 0L256 312l-65.1 65.6c-4.7 4.7-12.3 4.7-17 0L134.4 338c-4.7-4.7-4.7-12.3 0-17l65.6-65-65.6-65.1c-4.7-4.7-4.7-12.3 0-17l39.6-39.6c4.7-4.7 12.3-4.7 17 0l65 65.7 65.1-65.6c4.7-4.7 12.3-4.7 17 0l39.6 39.6c4.7 4.7 4.7 12.3 0 17L312 256l65.6 65.1z"/></svg>
+                    </button>
+                    <span class="search-button search-loading tw-animate-spin" id="search-loading-desktop">
+                        <svg class="icon"
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M304 48c0 26.51-21.49 48-48 48s-48-21.49-48-48 21.49-48 48-48 48 21.49 48 48zm-48 368c-26.51 0-48 21.49-48 48s21.49 48 48 48 48-21.49 48-48-21.49-48-48-48zm208-208c-26.51 0-48 21.49-48 48s21.49 48 48 48 48-21.49 48-48-21.49-48-48-48zM96 256c0-26.51-21.49-48-48-48S0 229.49 0 256s21.49 48 48 48 48-21.49 48-48zm12.922 99.078c-26.51 0-48 21.49-48 48s21.49 48 48 48 48-21.49 48-48c0-26.509-21.491-48-48-48zm294.156 0c-26.51 0-48 21.49-48 48s21.49 48 48 48 48-21.49 48-48c0-26.509-21.49-48-48-48zM108.922 60.922c-26.51 0-48 21.49-48 48s21.49 48 48 48 48-21.49 48-48-21.491-48-48-48z"/></svg>
+                    </span>
+                </span><button class="menu-item theme-switch" aria-label="切换主题">
+                    <svg class="icon"
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M8 256c0 136.966 111.033 248 248 248s248-111.034 248-248S392.966 8 256 8 8 119.033 8 256zm248 184V72c101.705 0 184 82.311 184 184 0 101.705-82.311 184-184 184z"/></svg>
+                </button></div>
+        </div>
+    </div>
+</header><header class="mobile print:!tw-hidden" id="header-mobile">
+    <div class="header-container">
+        <div class="header-wrapper">
+            <div class="header-title">
+                <a href="/" title="natural site"><img class="logo"  src="/imgs/stars/earth.png"     >主页</a>
+            </div>
+            <div class="menu-toggle" id="menu-toggle-mobile">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+        <div class="menu" id="menu-mobile"><div class="search-wrapper">
+                <div class="search mobile" id="search-mobile">
+                    <input type="text"
+                        placeholder="搜索文章标题或内容..."
+                        id="search-input-mobile">
+                    <button class="search-button search-toggle tw-h-10" id="search-toggle-mobile" title="搜索">
+                        <svg class="icon"
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg>
+                    </button>
+                    <button class="search-button search-clear" id="search-clear-mobile" title="清空">
+                        <svg class="icon"
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M256 8C119 8 8 119 8 256s111 248 248 248 248-111 248-248S393 8 256 8zm121.6 313.1c4.7 4.7 4.7 12.3 0 17L338 377.6c-4.7 4.7-12.3 4.7-17 0L256 312l-65.1 65.6c-4.7 4.7-12.3 4.7-17 0L134.4 338c-4.7-4.7-4.7-12.3 0-17l65.6-65-65.6-65.1c-4.7-4.7-4.7-12.3 0-17l39.6-39.6c4.7-4.7 12.3-4.7 17 0l65 65.7 65.1-65.6c4.7-4.7 12.3-4.7 17 0l39.6 39.6c4.7 4.7 4.7 12.3 0 17L312 256l65.6 65.1z"/></svg>
+                    </button>
+                    <span class="search-button search-loading tw-animate-spin" id="search-loading-mobile">
+                        <svg class="icon"
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M304 48c0 26.51-21.49 48-48 48s-48-21.49-48-48 21.49-48 48-48 48 21.49 48 48zm-48 368c-26.51 0-48 21.49-48 48s21.49 48 48 48 48-21.49 48-48-21.49-48-48-48zm208-208c-26.51 0-48 21.49-48 48s21.49 48 48 48 48-21.49 48-48-21.49-48-48-48zM96 256c0-26.51-21.49-48-48-48S0 229.49 0 256s21.49 48 48 48 48-21.49 48-48zm12.922 99.078c-26.51 0-48 21.49-48 48s21.49 48 48 48 48-21.49 48-48c0-26.509-21.491-48-48-48zm294.156 0c-26.51 0-48 21.49-48 48s21.49 48 48 48 48-21.49 48-48c0-26.509-21.49-48-48-48zM108.922 60.922c-26.51 0-48 21.49-48 48s21.49 48 48 48 48-21.49 48-48-21.491-48-48-48z"/></svg>
+                    </span>
+                </div>
+                <button class="search-cancel" id="search-cancel-mobile">
+                    取消
+                </button>
+            </div><a class="menu-item" href="/posts/" title="文章" >文章</a><a class="menu-item" href="/tags/" title="标签" >标签</a><a class="menu-item" href="/categories/" title="分类" >分类</a><button class="menu-item theme-switch tw-w-full" aria-label="切换主题">
+                <svg class="icon"
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M8 256c0 136.966 111.033 248 248 248s248-111.034 248-248S392.966 8 256 8 8 119.033 8 256zm248 184V72c101.705 0 184 82.311 184 184 0 101.705-82.311 184-184 184z"/></svg>
+            </button></div>
+    </div>
+</header>
+<div class="search-dropdown desktop">
+    <div id="search-dropdown-desktop"></div>
+</div>
+<div class="search-dropdown mobile">
+    <div id="search-dropdown-mobile"></div>
+</div><main class="main">
+            <div class="container"><script>document.getElementsByTagName("main")[0].setAttribute("autoTOC", "false")</script><article class="page single print:!tw-w-full print:!tw-max-w-none print:!tw-m-0 print:!tw-p-0"><h1 class="single-title">Matt Pocock Skills 实战：从需求澄清到开发复盘</h1><div class="post-meta">
+            <div class="post-meta-line">
+                <span class="post-author"><img class="tw-inline-block tw-max-h-4 tw-rounded-full tw-translate-y-[-2px] tw-mr-1"  src="/imgs/stars/globular-cluster.png"   alt="ziran avatar" height="16" width="16"><a href="/" title="Author" rel=" author" class="author">ziran</a>
+                </span>&nbsp;<span class="post-category">收录于 </span>&nbsp;<span class="post-category">类别 <a href="/categories/%E8%BD%AF%E4%BB%B6%E5%BC%80%E5%8F%91/"><svg class="icon"
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M464 128H272l-54.63-54.63c-6-6-14.14-9.37-22.63-9.37H48C21.49 64 0 85.49 0 112v288c0 26.51 21.49 48 48 48h416c26.51 0 48-21.49 48-48V176c0-26.51-21.49-48-48-48zm0 272H48V112h140.12l54.63 54.63c6 6 14.14 9.37 22.63 9.37H464v224z"/></svg>软件开发</a>&nbsp;<a href="/categories/skill/"><svg class="icon"
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M464 128H272l-54.63-54.63c-6-6-14.14-9.37-22.63-9.37H48C21.49 64 0 85.49 0 112v288c0 26.51 21.49 48 48 48h416c26.51 0 48-21.49 48-48V176c0-26.51-21.49-48-48-48zm0 272H48V112h140.12l54.63 54.63c6 6 14.14 9.37 22.63 9.37H464v224z"/></svg>Skill</a></span></div>
+            <div class="post-meta-line"><svg class="icon"
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M148 288h-40c-6.6 0-12-5.4-12-12v-40c0-6.6 5.4-12 12-12h40c6.6 0 12 5.4 12 12v40c0 6.6-5.4 12-12 12zm108-12v-40c0-6.6-5.4-12-12-12h-40c-6.6 0-12 5.4-12 12v40c0 6.6 5.4 12 12 12h40c6.6 0 12-5.4 12-12zm96 0v-40c0-6.6-5.4-12-12-12h-40c-6.6 0-12 5.4-12 12v40c0 6.6 5.4 12 12 12h40c6.6 0 12-5.4 12-12zm-96 96v-40c0-6.6-5.4-12-12-12h-40c-6.6 0-12 5.4-12 12v40c0 6.6 5.4 12 12 12h40c6.6 0 12-5.4 12-12zm-96 0v-40c0-6.6-5.4-12-12-12h-40c-6.6 0-12 5.4-12 12v40c0 6.6 5.4 12 12 12h40c6.6 0 12-5.4 12-12zm192 0v-40c0-6.6-5.4-12-12-12h-40c-6.6 0-12 5.4-12 12v40c0 6.6 5.4 12 12 12h40c6.6 0 12-5.4 12-12zm96-260v352c0 26.5-21.5 48-48 48H48c-26.5 0-48-21.5-48-48V112c0-26.5 21.5-48 48-48h48V12c0-6.6 5.4-12 12-12h40c6.6 0 12 5.4 12 12v52h128V12c0-6.6 5.4-12 12-12h40c6.6 0 12 5.4 12 12v52h48c26.5 0 48 21.5 48 48zm-48 346V160H48v298c0 3.3 2.7 6 6 6h340c3.3 0 6-2.7 6-6z"/></svg>&nbsp;<time datetime="2026-12-08">2026-12-08</time>&nbsp;<svg class="icon"
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M402.3 344.9l32-32c5-5 13.7-1.5 13.7 5.7V464c0 26.5-21.5 48-48 48H48c-26.5 0-48-21.5-48-48V112c0-26.5 21.5-48 48-48h273.5c7.1 0 10.7 8.6 5.7 13.7l-32 32c-1.5 1.5-3.5 2.3-5.7 2.3H48v352h352V350.5c0-2.1.8-4.1 2.3-5.6zm156.6-201.8L296.3 405.7l-90.4 10c-26.2 2.9-48.5-19.2-45.6-45.6l10-90.4L432.9 17.1c22.9-22.9 59.9-22.9 82.7 0l43.2 43.2c22.9 22.9 22.9 60 .1 82.8zM460.1 174L402 115.9 216.2 301.8l-7.3 65.3 65.3-7.3L460.1 174zm64.8-79.7l-43.2-43.2c-4.1-4.1-10.8-4.1-14.8 0L436 82l58.1 58.1 30.9-30.9c4-4.2 4-10.8-.1-14.9z"/></svg>&nbsp;<time datetime="2026-12-08">2026-12-08</time>&nbsp;<svg class="icon"
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M497.9 142.1l-46.1 46.1c-4.7 4.7-12.3 4.7-17 0l-111-111c-4.7-4.7-4.7-12.3 0-17l46.1-46.1c18.7-18.7 49.1-18.7 67.9 0l60.1 60.1c18.8 18.7 18.8 49.1 0 67.9zM284.2 99.8L21.6 362.4.4 483.9c-2.9 16.4 11.4 30.6 27.8 27.8l121.5-21.3 262.6-262.6c4.7-4.7 4.7-12.3 0-17l-111-111c-4.8-4.7-12.4-4.7-17.1 0zM124.1 339.9c-5.5-5.5-5.5-14.3 0-19.8l154-154c5.5-5.5 14.3-5.5 19.8 0s5.5 14.3 0 19.8l-154 154c-5.5 5.5-14.3 5.5-19.8 0zM88 424h48v36.3l-64.5 11.3-31.1-31.1L51.7 376H88v48z"/></svg>&nbsp;约 5812 字&nbsp;<svg class="icon"
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M256 8C119 8 8 119 8 256s111 248 248 248 248-111 248-248S393 8 256 8zm0 448c-110.5 0-200-89.5-200-200S145.5 56 256 56s200 89.5 200 200-89.5 200-200 200zm61.8-104.4l-84.9-61.7c-3.1-2.3-4.9-5.9-4.9-9.7V116c0-6.6 5.4-12 12-12h32c6.6 0 12 5.4 12 12v141.7l66.8 48.6c5.4 3.9 6.5 11.4 2.6 16.8L334.6 349c-3.9 5.3-11.4 6.5-16.8 2.6z"/></svg>&nbsp;预计阅读 12 分钟&nbsp;</div>
+        </div><div class="details toc print:!tw-block" id="toc-static"  kept="true">
+                <div class="details-summary toc-title">
+                    <span>目录</span>
+                    <span class="details-icon"><svg class="icon"
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M224.3 273l-136 136c-9.4 9.4-24.6 9.4-33.9 0l-22.6-22.6c-9.4-9.4-9.4-24.6 0-33.9l96.4-96.4-96.4-96.4c-9.4-9.4-9.4-24.6 0-33.9L54.3 103c9.4-9.4 24.6-9.4 33.9 0l136 136c9.5 9.4 9.5 24.6.1 34z"/></svg></span>
+                </div>
+                <div class="details-content toc-content" id="toc-content-static"><nav id="TableOfContents">
+  <ul>
+    <li><a href="#先看这次开发会经过哪些步骤">先看这次开发会经过哪些步骤</a></li>
+    <li><a href="#1-配置项目让技能知道去哪里读写">1. 配置项目，让技能知道去哪里读写</a></li>
+    <li><a href="#2-追问需求明确哪些行为算正确">2. 追问需求，明确哪些行为算正确</a></li>
+    <li><a href="#3-写成规格给实现和验收一个共同依据">3. 写成规格，给实现和验收一个共同依据</a></li>
+    <li><a href="#4-拆分工单让每一项都有可验证的结果">4. 拆分工单，让每一项都有可验证的结果</a></li>
+    <li><a href="#5-实现工单用测试逐步确认行为">5. 实现工单，用测试逐步确认行为</a></li>
+    <li><a href="#6-评审改动逐项核对规格">6. 评审改动，逐项核对规格</a></li>
+    <li><a href="#7-复盘开发过程让下一轮少走弯路">7. 复盘开发过程，让下一轮少走弯路</a></li>
+    <li><a href="#跨会话协作时用-handoff-交接上下文">跨会话协作时，用 <code>handoff</code> 交接上下文</a></li>
+    <li><a href="#用-writing-for-agents-维护项目指令和自定义技能">用 <code>writing-for-agents</code> 维护项目指令和自定义技能</a></li>
+    <li><a href="#收到外部反馈时用-triage-整理成可执行任务">收到外部反馈时，用 <code>triage</code> 整理成可执行任务</a></li>
+    <li><a href="#代码越来越难改时用-improve-codebase-architecture">代码越来越难改时，用 <code>improve-codebase-architecture</code></a></li>
+    <li><a href="#旧教程中的-write-a-skill-和-caveman">旧教程中的 <code>write-a-skill</code> 和 <code>caveman</code></a></li>
+    <li><a href="#不确定下一步时先问-ask-matt">不确定下一步时，先问 <code>ask-matt</code></a></li>
+    <li><a href="#上线后碰到故障时用-diagnosing-bugs">上线后碰到故障时用 <code>diagnosing-bugs</code></a></li>
+  </ul>
+</nav></div>
+            </div><div class="content" id="content"><p>给团队做一个设备借用工具，需求看起来只有一句话：「大家可以预订相机和投影仪。」可一旦准备开工，就会碰到具体的问题。上一单 11 点结束，下一单能不能 11 点开始？两个人同时申请同一台相机，谁能借到？取消后，这段时间何时重新开放？</p>
+<p>Matt Pocock Skills 把需求追问、测试驱动开发、代码评审等工程实践写成 Agent 可以调用的工作步骤。本文用「团队设备借用工具」串起一次开发过程，看看每个阶段该用什么技能、需要提供什么信息，以及怎样判断可以进入下一步。 <a href="https://github.com/mattpocock/skills/blob/main/README.md#reference" target="_blank" rel="noopener noreferrer">官方技能列表</a></p>
+<h2 id="先看这次开发会经过哪些步骤" class="headerLink">
+    <a href="#%e5%85%88%e7%9c%8b%e8%bf%99%e6%ac%a1%e5%bc%80%e5%8f%91%e4%bc%9a%e7%bb%8f%e8%bf%87%e5%93%aa%e4%ba%9b%e6%ad%a5%e9%aa%a4" class="header-mark" aria-label="Header mark for '先看这次开发会经过哪些步骤'"></a>先看这次开发会经过哪些步骤</h2><p>这个示例的首版包含查询、预订和取消三个功能。为了便于分批验证，我们先明确业务规则，再生成规格和工单，逐项实现，最后复盘这次协作。</p>
+<table>
+<thead>
+<tr>
+<th>所处阶段</th>
+<th>使用的技能</th>
+<th>本例应得到的结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>首次配置仓库</td>
+<td><code>setup-matt-pocock-skills</code></td>
+<td>确定工单和项目文档的存放方式</td>
+</tr>
+<tr>
+<td>需求仍有歧义</td>
+<td><code>grill-with-docs</code></td>
+<td>说清相邻时段、冲突和取消的含义</td>
+</tr>
+<tr>
+<td>准备交付实现</td>
+<td><code>to-spec</code></td>
+<td>得到可验收的首版规格</td>
+</tr>
+<tr>
+<td>需要分批开发</td>
+<td><code>to-tickets</code></td>
+<td>得到带依赖关系的工单</td>
+</tr>
+<tr>
+<td>实现一张工单</td>
+<td><code>implement</code>，配合 <code>tdd</code></td>
+<td>逐项实现并验证约定的行为</td>
+</tr>
+<tr>
+<td>检查完成的改动</td>
+<td><code>code-review</code></td>
+<td>找出规范问题和规格遗漏</td>
+</tr>
+<tr>
+<td>回看这次开发</td>
+<td><code>retro</code></td>
+<td>得到下一轮可采用的环境改进建议</td>
+</tr>
+</tbody>
+</table>
+<p>上下文交接和技能治理贯穿整个过程。工作要交给其他人时用 <code>handoff</code>，需要完善项目指令时参考 <code>writing-for-agents</code>，选不准入口时问 <code>ask-matt</code>。后文会继续用同一个项目演示这些场景。</p>
+<p>本文按 2026 年 12 月核对的上游说明整理。提示词中的斜杠用于标识技能入口，实际调用方式以客户端显示为准。下面的工单和验收结果均为示例。</p>
+<h2 id="1-配置项目让技能知道去哪里读写" class="headerLink">
+    <a href="#1-%e9%85%8d%e7%bd%ae%e9%a1%b9%e7%9b%ae%e8%ae%a9%e6%8a%80%e8%83%bd%e7%9f%a5%e9%81%93%e5%8e%bb%e5%93%aa%e9%87%8c%e8%af%bb%e5%86%99" class="header-mark" aria-label="Header mark for '1. 配置项目，让技能知道去哪里读写'"></a>1. 配置项目，让技能知道去哪里读写</h2><p><strong>什么时候用</strong>　第一次在这个代码仓库里使用这套工程技能时。</p>
+<p><strong>起什么作用</strong>　约定团队用什么追踪任务、用哪些标签标记工单状态、把术语表和架构决策记录放在哪里。后续生成规格和拆工单时，Agent 就能沿用同一套约定。私下试验可以选本地文件，团队协作可以选已有的 GitHub Issues 等任务系统。 <a href="https://github.com/mattpocock/skills/blob/main/README.md#installation-30-second-setup" target="_blank" rel="noopener noreferrer">官方安装与初始化说明</a></p>
+<p>官方 README 给出的 Codex CLI 安装方式如下。安装后，在项目会话里调用 <code>setup-matt-pocock-skills</code>。</p>
+<div class="code-block highlight is-open show-line-numbers  tw-group tw-my-2">
+  <div class="
+    code-block-title 
+    
+    tw-flex 
+    tw-flex-row 
+    tw-justify-between 
+    tw-w-full tw-bg-bgColor-secondary
+    ">      
+    <button 
+      class="
+        tw-select-none 
+        tw-mx-2 
+        tw-block
+        group-[.is-open]:tw-rotate-90
+        tw-transition-[transform] 
+        tw-duration-500 
+        tw-ease-in-out
+        print:!tw-hidden"
+      disabled
+      aria-hidden="true"><svg class="icon"
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M285.476 272.971L91.132 467.314c-9.373 9.373-24.569 9.373-33.941 0l-22.667-22.667c-9.357-9.357-9.375-24.522-.04-33.901L188.505 256 34.484 101.255c-9.335-9.379-9.317-24.544.04-33.901l22.667-22.667c9.373-9.373 24.569-9.373 33.941 0L285.475 239.03c9.373 9.372 9.373 24.568.001 33.941z"/></svg></button>
+
+    <div class="code-block-title-bar tw-w-full">
+      <p class="tw-select-none !tw-my-1">bash</p>
+    </div>
+    <div class="tw-flex">
+      <button 
+        class="
+          line-number-button
+          tw-select-none 
+          tw-mx-2 
+          tw-hidden 
+          group-[.is-open]:tw-block 
+          group-[.show-line-numbers]:tw-text-fgColor-link 
+          print:!tw-hidden" 
+        title="Toggle line numbers"><svg class="icon"
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M61.77 401l17.5-20.15a19.92 19.92 0 0 0 5.07-14.19v-3.31C84.34 356 80.5 352 73 352H16a8 8 0 0 0-8 8v16a8 8 0 0 0 8 8h22.83a157.41 157.41 0 0 0-11 12.31l-5.61 7c-4 5.07-5.25 10.13-2.8 14.88l1.05 1.93c3 5.76 6.29 7.88 12.25 7.88h4.73c10.33 0 15.94 2.44 15.94 9.09 0 4.72-4.2 8.22-14.36 8.22a41.54 41.54 0 0 1-15.47-3.12c-6.49-3.88-11.74-3.5-15.6 3.12l-5.59 9.31c-3.72 6.13-3.19 11.72 2.63 15.94 7.71 4.69 20.38 9.44 37 9.44 34.16 0 48.5-22.75 48.5-44.12-.03-14.38-9.12-29.76-28.73-34.88zM496 224H176a16 16 0 0 0-16 16v32a16 16 0 0 0 16 16h320a16 16 0 0 0 16-16v-32a16 16 0 0 0-16-16zm0-160H176a16 16 0 0 0-16 16v32a16 16 0 0 0 16 16h320a16 16 0 0 0 16-16V80a16 16 0 0 0-16-16zm0 320H176a16 16 0 0 0-16 16v32a16 16 0 0 0 16 16h320a16 16 0 0 0 16-16v-32a16 16 0 0 0-16-16zM16 160h64a8 8 0 0 0 8-8v-16a8 8 0 0 0-8-8H64V40a8 8 0 0 0-8-8H32a8 8 0 0 0-7.14 4.42l-8 16A8 8 0 0 0 24 64h8v64H16a8 8 0 0 0-8 8v16a8 8 0 0 0 8 8zm-3.91 160H80a8 8 0 0 0 8-8v-16a8 8 0 0 0-8-8H41.32c3.29-10.29 48.34-18.68 48.34-56.44 0-29.06-25-39.56-44.47-39.56-21.36 0-33.8 10-40.46 18.75-4.37 5.59-3 10.84 2.8 15.37l8.58 6.88c5.61 4.56 11 2.47 16.12-2.44a13.44 13.44 0 0 1 9.46-3.84c3.33 0 9.28 1.56 9.28 8.75C51 248.19 0 257.31 0 304.59v4C0 316 5.08 320 12.09 320z"/></svg></button>
+
+      <button 
+        class="
+          wrap-code-button
+          tw-select-none 
+          tw-mx-2 
+          tw-hidden 
+          group-[.is-open]:tw-block 
+          group-[.is-wrap]:tw-text-fgColor-link 
+          print:!tw-hidden" 
+        title="Toggle code wrap"><svg class="icon"
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M16 132h416c8.837 0 16-7.163 16-16V76c0-8.837-7.163-16-16-16H16C7.163 60 0 67.163 0 76v40c0 8.837 7.163 16 16 16zm0 160h416c8.837 0 16-7.163 16-16v-40c0-8.837-7.163-16-16-16H16c-8.837 0-16 7.163-16 16v40c0 8.837 7.163 16 16 16zm0 160h416c8.837 0 16-7.163 16-16v-40c0-8.837-7.163-16-16-16H16c-8.837 0-16 7.163-16 16v40c0 8.837 7.163 16 16 16z"/></svg></button>
+      
+      <button 
+        class="
+          copy-code-button
+          tw-select-none
+          tw-mx-2 
+          tw-hidden
+          group-[.is-open]:tw-block
+          hover:tw-text-fgColor-link 
+          print:!tw-hidden"
+        title="Copy code">
+          <span class="copy-icon tw-block"><svg class="icon"
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M433.941 65.941l-51.882-51.882A48 48 0 0 0 348.118 0H176c-26.51 0-48 21.49-48 48v48H48c-26.51 0-48 21.49-48 48v320c0 26.51 21.49 48 48 48h224c26.51 0 48-21.49 48-48v-48h80c26.51 0 48-21.49 48-48V99.882a48 48 0 0 0-14.059-33.941zM266 464H54a6 6 0 0 1-6-6V150a6 6 0 0 1 6-6h74v224c0 26.51 21.49 48 48 48h96v42a6 6 0 0 1-6 6zm128-96H182a6 6 0 0 1-6-6V54a6 6 0 0 1 6-6h106v88c0 13.255 10.745 24 24 24h88v202a6 6 0 0 1-6 6zm6-256h-64V48h9.632c1.591 0 3.117.632 4.243 1.757l48.368 48.368a6 6 0 0 1 1.757 4.243V112z"/></svg></span>
+          <span class="check-icon tw-hidden"><svg class="icon"
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M173.898 439.404l-166.4-166.4c-9.997-9.997-9.997-26.206 0-36.204l36.203-36.204c9.997-9.998 26.207-9.998 36.204 0L192 312.69 432.095 72.596c9.997-9.997 26.207-9.997 36.204 0l36.203 36.204c9.997 9.997 9.997 26.206 0 36.204l-294.4 294.401c-9.998 9.997-26.207 9.997-36.204-.001z"/></svg></span>
+      </button>
+        
+      <button 
+        class="
+          tw-select-none 
+          tw-mx-2 
+          tw-block 
+          group-[.is-open]:tw-hidden 
+          print:!tw-hidden" 
+        disabled
+        aria-hidden="true"><svg class="icon"
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M328 256c0 39.8-32.2 72-72 72s-72-32.2-72-72 32.2-72 72-72 72 32.2 72 72zm104-72c-39.8 0-72 32.2-72 72s32.2 72 72 72 72-32.2 72-72-32.2-72-72-72zm-352 0c-39.8 0-72 32.2-72 72s32.2 72 72 72 72-32.2 72-72-32.2-72-72-72z"/></svg></button>
+    </div>
+  </div>
+  <pre style="counter-reset: codeblock;" class="tw-block tw-m-0 tw-p-0"><code 
+    id="codeblock-id-1" 
+    class="
+      chroma 
+      !tw-block 
+      tw-p-0
+      tw-m-0
+      tw-transition-[max-height] 
+      tw-duration-500 
+      tw-ease-in-out 
+      group-[.is-closed]:!tw-max-h-0 
+      group-[.is-wrap]:tw-text-wrap
+      tw-overflow-y-hidden
+      tw-overflow-x-auto
+      tw-scrollbar-thin
+      "><span class="line"><span class="cl">codex plugin marketplace add mattpocock/skills
+</span></span><span class="line"><span class="cl">codex plugin add mattpocock-skills@mattpocock</span></span></code></pre>
+</div>
+<p>安装后打开待开发的项目仓库。本例选择本地文件管理工单，把业务术语写进 <code>GLOSSARY.md</code>，重要设计决定写进 ADR。后续提示词都在这个项目的会话里使用。</p>
+<blockquote>
+<p>/setup-matt-pocock-skills 为这个设备借用项目配置工作方式。工单采用本地文件，请和我确认术语表、架构决策记录的存放位置。</p>
+</blockquote>
+<h2 id="2-追问需求明确哪些行为算正确" class="headerLink">
+    <a href="#2-%e8%bf%bd%e9%97%ae%e9%9c%80%e6%b1%82%e6%98%8e%e7%a1%ae%e5%93%aa%e4%ba%9b%e8%a1%8c%e4%b8%ba%e7%ae%97%e6%ad%a3%e7%a1%ae" class="header-mark" aria-label="Header mark for '2. 追问需求，明确哪些行为算正确'"></a>2. 追问需求，明确哪些行为算正确</h2><p><strong>什么时候用</strong>　已经知道想做什么，但规则、边界或术语还有不同理解时。</p>
+<p><strong>起什么作用</strong>　让 Agent 逐项追问，并把达成共识的术语和需要长期保留的架构决策写下来。术语表回答「团队说的是什么」，ADR（架构决策记录）解释「为什么选这个方案」。 <a href="https://github.com/mattpocock/skills/blob/main/skills/engineering/grill-with-docs/SKILL.md" target="_blank" rel="noopener noreferrer">grill-with-docs 技能说明</a></p>
+<blockquote>
+<p>/grill-with-docs 我想给团队做一个设备借用工具。首版支持查看空闲时段、预订和取消。请逐个追问会影响验收的边界条件，再记录我们确认的术语。</p>
+</blockquote>
+<p>一轮讨论后，我们为示例项目约定以下规则。</p>
+<ul>
+<li><strong>预订</strong>指某人对一台设备在一段时间内的占用。这里按实体设备区分，两台同型号相机可以各自被预订。</li>
+<li><strong>时段</strong>采用左闭右开区间。10:00–11:00 和 11:00–12:00 可以相邻，10:30–11:30 会和前一单冲突。</li>
+<li><strong>冲突</strong>只在同一台设备的有效预订之间判断。同时提交的两笔重叠预订最多成功一笔。</li>
+<li><strong>取消</strong>保留原记录，并立即释放时段。首版范围是查询、预订和取消，审批、提醒留待后续。</li>
+</ul>
+<p>讨论结束时，团队应能用同一套词解释这些情况。后续测试中的「有效预订」和界面上的「取消」，都沿用这里确认的含义。</p>
+<h2 id="3-写成规格给实现和验收一个共同依据" class="headerLink">
+    <a href="#3-%e5%86%99%e6%88%90%e8%a7%84%e6%a0%bc%e7%bb%99%e5%ae%9e%e7%8e%b0%e5%92%8c%e9%aa%8c%e6%94%b6%e4%b8%80%e4%b8%aa%e5%85%b1%e5%90%8c%e4%be%9d%e6%8d%ae" class="header-mark" aria-label="Header mark for '3. 写成规格，给实现和验收一个共同依据'"></a>3. 写成规格，给实现和验收一个共同依据</h2><p><strong>什么时候用</strong>　关键问题已有答案，需要让另一个人或 Agent 接手实现时。</p>
+<p><strong>起什么作用</strong>　把当前讨论和代码库里的约定整理成规格，明确用户场景、实施决定、测试入口和本次范围。技能还会和你确认哪些公开接口适合用于验收，再把规格写入项目配置的任务系统。 <a href="https://github.com/mattpocock/skills/blob/main/skills/engineering/to-spec/SKILL.md" target="_blank" rel="noopener noreferrer">to-spec 技能说明</a></p>
+<blockquote>
+<p>/to-spec 把已确认的设备借用规则整理成首版规格。写明重叠和相邻时段的预期行为，并提出可以验证这些规则的公开测试入口。</p>
+</blockquote>
+<p>规格里的验收场景可以这样写。每一行都在独立准备好的初始状态下执行。</p>
+<table>
+<thead>
+<tr>
+<th>初始状态</th>
+<th>操作</th>
+<th>预期结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>相机 A 已预订 10:00–11:00</td>
+<td>请求 10:30–11:30</td>
+<td>返回冲突，有效预订数量保持为一</td>
+</tr>
+<tr>
+<td>相机 A 已预订 10:00–11:00</td>
+<td>请求 11:00–12:00</td>
+<td>接受请求，查询能看到两个有效时段</td>
+</tr>
+<tr>
+<td>相机 A 的目标时段空闲</td>
+<td>同时提交两笔相互重叠的预订</td>
+<td>最多一笔成功，有效预订互不重叠</td>
+</tr>
+<tr>
+<td>相机 A 的一笔预订已取消</td>
+<td>再次申请原时段</td>
+<td>接受请求，取消记录仍可查询</td>
+</tr>
+</tbody>
+</table>
+<p>这些结果可以通过预订和查询接口观察。进入实现前，还要确认测试入口能覆盖哪些行为。例如，普通的顺序调用可以验证时段规则，并发验收则需要同时发出请求。</p>
+<h2 id="4-拆分工单让每一项都有可验证的结果" class="headerLink">
+    <a href="#4-%e6%8b%86%e5%88%86%e5%b7%a5%e5%8d%95%e8%ae%a9%e6%af%8f%e4%b8%80%e9%a1%b9%e9%83%bd%e6%9c%89%e5%8f%af%e9%aa%8c%e8%af%81%e7%9a%84%e7%bb%93%e6%9e%9c" class="header-mark" aria-label="Header mark for '4. 拆分工单，让每一项都有可验证的结果'"></a>4. 拆分工单，让每一项都有可验证的结果</h2><p><strong>什么时候用</strong>　规格已经清楚，但整体工作量太大，需要分批实现或交给不同的人处理时。</p>
+<p><strong>起什么作用</strong>　按可独立验证的功能切分工作，记录每张工单依赖哪些前置工单。拆分后先确认粒度和依赖，再按配置创建工单。每一项完成后都应该有可以演示或测试的行为。 <a href="https://github.com/mattpocock/skills/blob/main/skills/engineering/to-tickets/SKILL.md" target="_blank" rel="noopener noreferrer">to-tickets 技能说明</a></p>
+<blockquote>
+<p>/to-tickets 把首版规格拆成可独立验收的工单。先展示每张工单交付的行为和依赖关系，等我确认后再写入任务系统。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>工单</th>
+<th>完成后能验证什么</th>
+<th>前置工单</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01 创建并查询预订</td>
+<td>给相机 A 预订一段空闲时间，随后能查到预订</td>
+<td>无</td>
+</tr>
+<tr>
+<td>02 处理时段冲突</td>
+<td>拒绝重叠预订，接受首尾相接的预订。并发提交重叠请求时最多成功一笔</td>
+<td>01</td>
+</tr>
+<tr>
+<td>03 取消并重新预订</td>
+<td>取消保留记录，同一时段随后可以再次预订</td>
+<td>01</td>
+</tr>
+</tbody>
+</table>
+<p>工单 02 和 03 共享工单 01 的预订能力。两项完成后，还要覆盖「取消后重新预订，再提交重叠请求」的组合场景，确认取消和冲突判断能一起工作。</p>
+<h2 id="5-实现工单用测试逐步确认行为" class="headerLink">
+    <a href="#5-%e5%ae%9e%e7%8e%b0%e5%b7%a5%e5%8d%95%e7%94%a8%e6%b5%8b%e8%af%95%e9%80%90%e6%ad%a5%e7%a1%ae%e8%ae%a4%e8%a1%8c%e4%b8%ba" class="header-mark" aria-label="Header mark for '5. 实现工单，用测试逐步确认行为'"></a>5. 实现工单，用测试逐步确认行为</h2><p><strong>什么时候用</strong>　选定了一张可开工的工单，且规格和测试入口都已确认时。</p>
+<p><strong>起什么作用</strong>　<code>implement</code> 读取工单和关联规格，在约定的公开接口处调用 <code>tdd</code>，实现过程中运行相关检查，收尾时再运行完整测试并调用 <code>code-review</code>。上游技能包含在当前分支提交代码的步骤，调用前先确认所在分支。 <a href="https://github.com/mattpocock/skills/blob/main/skills/engineering/implement/SKILL.md" target="_blank" rel="noopener noreferrer">implement 技能说明</a></p>
+<blockquote>
+<p>/implement 实现工单 02「处理时段冲突」，通过预订接口验证外部行为。先覆盖重叠请求，再覆盖相邻时段和并发提交。</p>
+</blockquote>
+<p>假设现有实现只会保存预订，尚未处理重叠请求，我们可以从冲突规则开始。</p>
+<ol>
+<li><strong>红</strong>　先预订 10:00–11:00，再请求 10:30–11:30。测试期望收到冲突结果，当前实现却接受了请求，测试因此失败。</li>
+<li><strong>绿</strong>　补上必要的冲突判断，让这条测试通过，再运行已有测试。</li>
+<li><strong>继续验证</strong>　检查 11:00–12:00 的相邻请求可以成功，以及两笔同时提交的重叠请求最多成功一笔。根据实际失败的行为继续修正实现。</li>
+</ol>
+<p>当前上游 <code>tdd</code> 技能将实现阶段的每一轮聚焦在「先失败，再用最小改动通过」，把重构放在后续评审阶段。 <a href="https://github.com/mattpocock/skills/blob/main/skills/engineering/tdd/SKILL.md" target="_blank" rel="noopener noreferrer">tdd 技能说明</a></p>
+<h2 id="6-评审改动逐项核对规格" class="headerLink">
+    <a href="#6-%e8%af%84%e5%ae%a1%e6%94%b9%e5%8a%a8%e9%80%90%e9%a1%b9%e6%a0%b8%e5%af%b9%e8%a7%84%e6%a0%bc" class="header-mark" aria-label="Header mark for '6. 评审改动，逐项核对规格'"></a>6. 评审改动，逐项核对规格</h2><p><strong>什么时候用</strong>　工单实现和测试完成后，准备合并前。它可以由 <code>implement</code> 调用，也可以针对已有分支单独使用。</p>
+<p><strong>起什么作用</strong>　对照一个明确的基准检查代码差异。一条线看仓库规范和代码设计，另一条线逐项核对规格是否落实。 <a href="https://github.com/mattpocock/skills/blob/main/skills/engineering/code-review/SKILL.md" target="_blank" rel="noopener noreferrer">code-review 技能说明</a></p>
+<blockquote>
+<p>请使用 code-review 技能，对照本分支与主分支的差异检查工单 02。分别列出规范问题和规格遗漏，并附上对应测试或代码位置。</p>
+</blockquote>
+<p>评审时，可以拿第 3 节的验收表逐行核对实现和测试。如果所谓「并发测试」实际是依次等待两个请求完成，它只能证明顺序请求下的结果。此时应补上真正同时提交的测试，检查两个请求是否可能都读到「空闲」并成功写入。</p>
+<p>把评审结论落实到具体代码、测试和修复结果后，这张工单才有完整的验收依据。</p>
+<h2 id="7-复盘开发过程让下一轮少走弯路" class="headerLink">
+    <a href="#7-%e5%a4%8d%e7%9b%98%e5%bc%80%e5%8f%91%e8%bf%87%e7%a8%8b%e8%ae%a9%e4%b8%8b%e4%b8%80%e8%bd%ae%e5%b0%91%e8%b5%b0%e5%bc%af%e8%b7%af" class="header-mark" aria-label="Header mark for '7. 复盘开发过程，让下一轮少走弯路'"></a>7. 复盘开发过程，让下一轮少走弯路</h2><p><strong>什么时候用</strong>　完成一张工单或修好一个难复现的问题后，尤其是 Agent 反复找文件、跑错命令，或直到评审才发现本可提前发现的问题时。优先在原会话里运行，换了会话就指定要回看的记录。</p>
+<p><strong>起什么作用</strong>　回看当时的操作和结果，找出可以改善下次开发的环境问题，比如仓库导航、自动化检查、代码评审规范和工具配置，并按影响排序给出建议。 <a href="https://github.com/mattpocock/skills/blob/main/skills/engineering/retro/SKILL.md" target="_blank" rel="noopener noreferrer">retro 技能说明</a></p>
+<blockquote>
+<p>/retro 回看工单 02 的开发会话。找出最耗时的返工，说明哪里可以靠自动化提前发现，哪里需要改善仓库导航。</p>
+</blockquote>
+<p>例如，这次会话可能暴露出下面的问题。每条建议都应能对应到会话中发生过的事情。</p>
+<table>
+<thead>
+<tr>
+<th>会话中的问题</th>
+<th>可以采用的改进</th>
+<th>下次如何确认有效</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>多次搜索才找到并发测试入口</td>
+<td>在项目说明里补充入口和运行条件</td>
+<td>接手者能直接找到并运行测试</td>
+</tr>
+<tr>
+<td>测试已经存在，直到人工评审才执行</td>
+<td>检查现有 CI 是否运行了该测试</td>
+<td>提交相关改动后能自动得到测试结果</td>
+</tr>
+<tr>
+<td>取消逻辑在不同模块中含义不一致</td>
+<td>统一术语，并补充跨模块评审要求</td>
+<td>查询、取消和重新预订遵循同一规则</td>
+</tr>
+</tbody>
+</table>
+<p>先选择有证据、影响大的改进落实，再观察下一轮开发是否减少了同类返工。</p>
+<h2 id="跨会话协作时用-handoff-交接上下文" class="headerLink">
+    <a href="#%e8%b7%a8%e4%bc%9a%e8%af%9d%e5%8d%8f%e4%bd%9c%e6%97%b6%e7%94%a8-handoff-%e4%ba%a4%e6%8e%a5%e4%b8%8a%e4%b8%8b%e6%96%87" class="header-mark" aria-label="Header mark for '跨会话协作时，用 &lt;code&gt;handoff&lt;/code&gt; 交接上下文'"></a>跨会话协作时，用 <code>handoff</code> 交接上下文</h2><p><strong>什么时候用</strong>　要把进行中的工作交给同事、另一个 Agent 或不同工作目录时。需求问答、规格和拆票适合在同一会话里衔接。已经拆好的工单可以直接用工单和规格开启实现会话。 <a href="https://github.com/mattpocock/skills/blob/main/skills/engineering/ask-matt/SKILL.md" target="_blank" rel="noopener noreferrer">ask-matt 的工作流说明</a></p>
+<p><strong>起什么作用</strong>　把当前状态、下一步、相关资料的位置和建议使用的技能整理成临时 Markdown。交接会注明生成时间，接手者可以据此重新核对分支、工单和测试状态。 <a href="https://github.com/mattpocock/skills/blob/main/skills/productivity/handoff/SKILL.md" target="_blank" rel="noopener noreferrer">handoff 技能说明</a></p>
+<blockquote>
+<p>/handoff 下一位 Agent 要接着完成工单 02 的并发验收。请记录已验证的行为、待验证项和测试入口，引用原规格及相关提交。</p>
+</blockquote>
+<p>一份能接着工作的交接记录，应让接手者快速找到下面几项信息。</p>
+<ul>
+<li><strong>已完成</strong>　重叠和相邻时段已验证，附测试命令和执行结果。</li>
+<li><strong>待完成</strong>　并发验收仍未通过，附当前失败现象。</li>
+<li><strong>资料位置</strong>　规格、工单、分支和相关提交。</li>
+<li><strong>下一步</strong>　先核对当前状态，复现并发问题，再继续实现。</li>
+</ul>
+<p>已有规格和工单用路径引用。交接文档记录当时的进度，接手者开始操作前重新确认仓库状态。</p>
+<h2 id="用-writing-for-agents-维护项目指令和自定义技能" class="headerLink">
+    <a href="#%e7%94%a8-writing-for-agents-%e7%bb%b4%e6%8a%a4%e9%a1%b9%e7%9b%ae%e6%8c%87%e4%bb%a4%e5%92%8c%e8%87%aa%e5%ae%9a%e4%b9%89%e6%8a%80%e8%83%bd" class="header-mark" aria-label="Header mark for '用 &lt;code&gt;writing-for-agents&lt;/code&gt; 维护项目指令和自定义技能'"></a>用 <code>writing-for-agents</code> 维护项目指令和自定义技能</h2><p><strong>什么时候用</strong>　复盘已经发现反复出现的问题，决定编写或改动 <code>AGENTS.md</code>、<code>CLAUDE.md</code>、按需查阅的文档，或仓库自己的技能时。上游 <code>retro</code> 也会参考它来提出文档改进建议。</p>
+<p><strong>起什么作用</strong>　给经常加载的项目指令保留简短的导航，把只在特定任务中使用的细节放进对应文档，并写清触发条件和完成标准。设计自定义技能时，如果只希望团队主动发起，就用用户触发模式。如果 Agent 或其他技能需要按任务自动找到它，就写清在什么情况下应该加载。后者的描述会占用常驻上下文。 <a href="https://github.com/mattpocock/skills/blob/main/skills/productivity/writing-for-agents/SKILL.md" target="_blank" rel="noopener noreferrer">writing-for-agents 技能说明</a> · <a href="https://github.com/mattpocock/skills/blob/main/skills/productivity/writing-for-agents/SKILL-MECHANICS.md" target="_blank" rel="noopener noreferrer">技能触发机制</a></p>
+<p>以本例为例，可以在 <code>AGENTS.md</code> 写「改动预订冲突或取消逻辑时，先读预订测试说明」，把测试环境、运行命令和验收条件放在该说明里。若团队还需要一套反复执行的验收步骤，可以把它做成自定义技能，把「并发提交两笔重叠预订时最多一笔成功」写成可检查的完成条件。</p>
+<blockquote>
+<p>请使用 writing-for-agents，整理项目里的预订验收说明。让 Agent 在修改冲突或取消逻辑时能找到对应测试，写清运行条件和完成标准。</p>
+</blockquote>
+<p>维护这些文档时，要一起检查引用是否仍有效、命令是否还能运行、完成条件能否被观察。复盘发现的新规则，应放到实际使用它的地方，并合并重复或已经过时的说明。</p>
+<h2 id="收到外部反馈时用-triage-整理成可执行任务" class="headerLink">
+    <a href="#%e6%94%b6%e5%88%b0%e5%a4%96%e9%83%a8%e5%8f%8d%e9%a6%88%e6%97%b6%e7%94%a8-triage-%e6%95%b4%e7%90%86%e6%88%90%e5%8f%af%e6%89%a7%e8%a1%8c%e4%bb%bb%e5%8a%a1" class="header-mark" aria-label="Header mark for '收到外部反馈时，用 &lt;code&gt;triage&lt;/code&gt; 整理成可执行任务'"></a>收到外部反馈时，用 <code>triage</code> 整理成可执行任务</h2><p><strong>什么时候用</strong>　用户提交了故障报告、功能建议，维护者需要判断信息是否完整、下一步由谁处理时。如果项目配置将外部 PR 作为需求入口，也可以一起分诊。</p>
+<p><strong>起什么作用</strong>　读取问题和已有讨论，检查代码库是否已经实现相关行为，再验证报告中的现象。根据结果补充问题、分类和状态，让准备充分的需求形成 Agent 能接手的任务说明。它可能更新任务系统里的标签、评论或关闭状态，调用时应明确希望处理的范围。 <a href="https://github.com/mattpocock/skills/blob/main/skills/engineering/triage/SKILL.md" target="_blank" rel="noopener noreferrer">triage 技能说明</a></p>
+<p>例如，用户反馈「取消相机预订以后，同事还是借不了」。这句话还缺少取消时间、操作步骤和实际错误。可以先这样使用。</p>
+<blockquote>
+<p>/triage 看一下这条取消预订后仍无法借用的反馈。先检查已有讨论和实现，列出分类、状态建议及理由，再和我确认下一步。</p>
+</blockquote>
+<p>如果信息不足，记录具体还缺什么。如果可以复现，就补全验收条件和任务说明，交给后续实现。本例通过 <code>to-tickets</code> 已经拆好的工单，可以直接进入开发；<code>triage</code> 主要处理后来收到的原始反馈。</p>
+<h2 id="代码越来越难改时用-improve-codebase-architecture" class="headerLink">
+    <a href="#%e4%bb%a3%e7%a0%81%e8%b6%8a%e6%9d%a5%e8%b6%8a%e9%9a%be%e6%94%b9%e6%97%b6%e7%94%a8-improve-codebase-architecture" class="header-mark" aria-label="Header mark for '代码越来越难改时，用 &lt;code&gt;improve-codebase-architecture&lt;/code&gt;'"></a>代码越来越难改时，用 <code>improve-codebase-architecture</code></h2><p><strong>什么时候用</strong>　一个需求总要修改许多模块，或测试必须了解大量内部细节时。也可以在开发新功能前，检查近期频繁改动的区域。</p>
+<p><strong>起什么作用</strong>　寻找可以让模块接口更简单、内部承担更多完整行为的改进机会。技能会先生成包含问题、收益和前后结构的 HTML 报告，再围绕你选中的候选方案讨论约束和设计。 <a href="https://github.com/mattpocock/skills/blob/main/skills/engineering/improve-codebase-architecture/SKILL.md" target="_blank" rel="noopener noreferrer">improve-codebase-architecture 技能说明</a></p>
+<p>假设设备借用项目迭代后，冲突判断散落在页面、接口处理和定时任务里，每次修改规则都要同步三处。可以把这个具体痛点交给技能。</p>
+<blockquote>
+<p>/improve-codebase-architecture 请检查预订冲突相关代码。最近每次调整规则都要修改多个位置，请找出重复和耦合的来源，展示候选改进方案及测试收益。</p>
+</blockquote>
+<p>一种值得讨论的方案，是让公开的预订操作统一承担时段校验和写入一致性，让调用方通过稳定的接口使用这些能力。具体方案仍需结合项目代码、已有 ADR 和迁移成本判断。选定方案后，再用规格、工单和测试推进实施。</p>
+<h2 id="旧教程中的-write-a-skill-和-caveman" class="headerLink">
+    <a href="#%e6%97%a7%e6%95%99%e7%a8%8b%e4%b8%ad%e7%9a%84-write-a-skill-%e5%92%8c-caveman" class="header-mark" aria-label="Header mark for '旧教程中的 &lt;code&gt;write-a-skill&lt;/code&gt; 和 &lt;code&gt;caveman&lt;/code&gt;'"></a>旧教程中的 <code>write-a-skill</code> 和 <code>caveman</code></h2><p>这两个名字会出现在较早的教程或安装副本里，阅读时需要核对版本。</p>
+<table>
+<thead>
+<tr>
+<th>旧技能</th>
+<th>原来的用途</th>
+<th>在本文中的位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>write-a-skill</code></td>
+<td>收集技能的用途和触发场景，编写 <code>SKILL.md</code>，整理参考资料或脚本</td>
+<td>对照前面的 <code>writing-for-agents</code> 一节，学习如何维护项目指令和技能</td>
+</tr>
+<tr>
+<td><code>caveman</code></td>
+<td>把回复压缩成短句，减少寒暄和冗余表达，同时保留技术信息</td>
+<td>作为沟通风格的历史补充，按个人阅读偏好选择</td>
+</tr>
+</tbody>
+</table>
+<p>上游已将 <code>write-a-skill</code> 替换为 <code>writing-great-skills</code>，之后又更名为 <code>writing-for-agents</code>。新名称覆盖技能和其他供 Agent 阅读的文档。旧版中的用途说明可参考保留该文件的分支，当前使用方式以现行技能为准。 <a href="https://github.com/mattpocock/skills/issues/271" target="_blank" rel="noopener noreferrer">上游迁移说明</a> · <a href="https://github.com/v587labs/mattpocock-skills/blob/main/skills/productivity/write-a-skill/SKILL.md" target="_blank" rel="noopener noreferrer">旧版 write-a-skill</a></p>
+<p><code>caveman</code> 已从 Matt Pocock 的技能库移除，维护者说明原因是自己已不再使用。它适合偏好极简沟通的读者；编写需求、交接记录和验收条件时，仍应保留足够信息，让接手者可以准确行动。 <a href="https://github.com/mattpocock/skills/issues/637" target="_blank" rel="noopener noreferrer">上游移除说明</a> · <a href="https://github.com/SimonHeybrock/mattpocock-skills/blob/main/caveman/SKILL.md" target="_blank" rel="noopener noreferrer">旧版 caveman</a></p>
+<h2 id="不确定下一步时先问-ask-matt" class="headerLink">
+    <a href="#%e4%b8%8d%e7%a1%ae%e5%ae%9a%e4%b8%8b%e4%b8%80%e6%ad%a5%e6%97%b6%e5%85%88%e9%97%ae-ask-matt" class="header-mark" aria-label="Header mark for '不确定下一步时，先问 &lt;code&gt;ask-matt&lt;/code&gt;'"></a>不确定下一步时，先问 <code>ask-matt</code></h2><p>当技能多到记不清时，可以先调用 <code>ask-matt</code>，用任务现状描述问题，例如「取消逻辑已修复，但每次换人都要重讲当前进度。这一步适合用哪个技能？」它会推荐工作流入口，具体技能由用户发起。 <a href="https://github.com/mattpocock/skills/blob/main/skills/engineering/ask-matt/SKILL.md" target="_blank" rel="noopener noreferrer">ask-matt 技能说明</a></p>
+<h2 id="上线后碰到故障时用-diagnosing-bugs" class="headerLink">
+    <a href="#%e4%b8%8a%e7%ba%bf%e5%90%8e%e7%a2%b0%e5%88%b0%e6%95%85%e9%9a%9c%e6%97%b6%e7%94%a8-diagnosing-bugs" class="header-mark" aria-label="Header mark for '上线后碰到故障时用 &lt;code&gt;diagnosing-bugs&lt;/code&gt;'"></a>上线后碰到故障时用 <code>diagnosing-bugs</code></h2><p>如果有人反馈取消后日历仍显示设备被占用，可以先让 Agent 用一组确定的条件重现「预订 → 取消 → 再查询」。拿到稳定复现后，再区分是取消状态未保存、查询仍包含取消记录，还是页面读到了旧缓存。用证据排除假设，修复后留下回归测试。这个技能适合故障难以稳定复现或原因不明确的时候。 <a href="https://github.com/mattpocock/skills/blob/main/skills/engineering/diagnosing-bugs/SKILL.md" target="_blank" rel="noopener noreferrer">diagnosing-bugs 技能说明</a></p>
+<blockquote>
+<p>请使用 diagnosing-bugs 排查取消后仍显示占用的问题。先建立能复现这次故障的检查，再根据结果定位原因，最后补充回归测试。</p>
+</blockquote>
+<p>修复结束后，可以在同一会话运行 <code>retro</code>，追问这次问题为什么没有提前暴露，把改进带到下一轮开发。</p></div>
+
+        
+
+<div class="sponsor print:tw-hidden">
+        <div class="sponsor-avatar"><img   src="/imgs/stars/globular-cluster.png"     ></div><p class="sponsor-bio"><em>如果你觉得这篇文章对你有所帮助，欢迎赞赏~</em></p><a href="" title="Sponsor" target="_blank" class="sponsor-button" rel="noopener noreferrer">
+                <span style="color: #ec6cb9;"><svg class="icon"
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M458.4 64.3C400.6 15.7 311.3 23 256 79.3 200.7 23 111.4 15.6 53.6 64.3-21.6 127.6-10.6 230.8 43 285.5l175.4 178.7c10 10.2 23.4 15.9 37.6 15.9 14.3 0 27.6-5.6 37.6-15.8L469 285.6c53.5-54.7 64.7-157.9-10.6-221.3zm-23.6 187.5L259.4 430.5c-2.4 2.4-4.4 2.4-6.8 0L77.2 251.8c-36.5-37.2-43.9-107.6 7.3-150.7 38.9-32.7 98.9-27.8 136.5 10.5l35 35.7 35-35.7c37.8-38.5 97.8-43.2 136.5-10.6 51.1 43.1 43.5 113.9 7.3 150.8z"/></svg></span>
+                <span>赞赏</span>
+            </a></div><div class="post-footer" id="post-footer">
+    <div class="post-info">
+        <div class="post-info-line">
+            <div class="post-info-mod">
+                <span>更新于 2026-12-08</span>
+            </div>
+            <div class="post-info-license"></div>
+        </div>
+        <div class="post-info-line print:!tw-hidden">
+            <div class="post-info-md"><span><a class="link-to-mardown" href=/matt-pocock-skills/index.md target="_blank" rel="noopener noreferrer">阅读原始文档</a>
+                    </span></div>
+            <div class="post-info-share"><button title="分享到 Twitter" data-sharer="twitter" data-url="http://localhost:1313/matt-pocock-skills/" data-title="Matt Pocock Skills 实战：从需求澄清到开发复盘" data-hashtags="AI,Codex,Matt Pocock,TDD"><svg class="icon"
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M459.37 151.716c.325 4.548.325 9.097.325 13.645 0 138.72-105.583 298.558-298.558 298.558-59.452 0-114.68-17.219-161.137-47.106 8.447.974 16.568 1.299 25.34 1.299 49.055 0 94.213-16.568 130.274-44.832-46.132-.975-84.792-31.188-98.112-72.772 6.498.974 12.995 1.624 19.818 1.624 9.421 0 18.843-1.3 27.614-3.573-48.081-9.747-84.143-51.98-84.143-102.985v-1.299c13.969 7.797 30.214 12.67 47.431 13.319-28.264-18.843-46.781-51.005-46.781-87.391 0-19.492 5.197-37.36 14.294-52.954 51.655 63.675 129.3 105.258 216.365 109.807-1.624-7.797-2.599-15.918-2.599-24.04 0-57.828 46.782-104.934 104.934-104.934 30.213 0 57.502 12.67 76.67 33.137 23.715-4.548 46.456-13.32 66.599-25.34-7.798 24.366-24.366 44.833-46.132 57.827 21.117-2.273 41.584-8.122 60.426-16.243-14.292 20.791-32.161 39.308-52.628 54.253z"/></svg></button><button title="分享到 Facebook" data-sharer="facebook" data-url="http://localhost:1313/matt-pocock-skills/" data-hashtag="AI"><svg class="icon"
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M504 256C504 119 393 8 256 8S8 119 8 256c0 123.78 90.69 226.38 209.25 245V327.69h-63V256h63v-54.64c0-62.15 37-96.48 93.67-96.48 27.14 0 55.52 4.84 55.52 4.84v61h-31.28c-30.8 0-40.41 19.12-40.41 38.73V256h68.78l-11 71.69h-57.78V501C413.31 482.38 504 379.78 504 256z"/></svg></button><button title="分享到 微博" data-sharer="weibo" data-url="http://localhost:1313/matt-pocock-skills/" data-title="Matt Pocock Skills 实战：从需求澄清到开发复盘"><svg class="icon"
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M407 177.6c7.6-24-13.4-46.8-37.4-41.7-22 4.8-28.8-28.1-7.1-32.8 50.1-10.9 92.3 37.1 76.5 84.8-6.8 21.2-38.8 10.8-32-10.3zM214.8 446.7C108.5 446.7 0 395.3 0 310.4c0-44.3 28-95.4 76.3-143.7C176 67 279.5 65.8 249.9 161c-4 13.1 12.3 5.7 12.3 6 79.5-33.6 140.5-16.8 114 51.4-3.7 9.4 1.1 10.9 8.3 13.1 135.7 42.3 34.8 215.2-169.7 215.2zm143.7-146.3c-5.4-55.7-78.5-94-163.4-85.7-84.8 8.6-148.8 60.3-143.4 116s78.5 94 163.4 85.7c84.8-8.6 148.8-60.3 143.4-116zM347.9 35.1c-25.9 5.6-16.8 43.7 8.3 38.3 72.3-15.2 134.8 52.8 111.7 124-7.4 24.2 29.1 37 37.4 12 31.9-99.8-55.1-195.9-157.4-174.3zm-78.5 311c-17.1 38.8-66.8 60-109.1 46.3-40.8-13.1-58-53.4-40.3-89.7 17.7-35.4 63.1-55.4 103.4-45.1 42 10.8 63.1 50.2 46 88.5zm-86.3-30c-12.9-5.4-30 .3-38 12.9-8.3 12.9-4.3 28 8.6 34 13.1 6 30.8.3 39.1-12.9 8-13.1 3.7-28.3-9.7-34zm32.6-13.4c-5.1-1.7-11.4.6-14.3 5.4-2.9 5.1-1.4 10.6 3.7 12.9 5.1 2 11.7-.3 14.6-5.4 2.8-5.2 1.1-10.9-4-12.9z"/></svg></button></div>
+        </div>
+    </div>
+
+    <div class="post-info-more">
+        <section class="post-tags"><svg class="icon"
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M497.941 225.941L286.059 14.059A48 48 0 0 0 252.118 0H48C21.49 0 0 21.49 0 48v204.118a48 48 0 0 0 14.059 33.941l211.882 211.882c18.744 18.745 49.136 18.746 67.882 0l204.118-204.118c18.745-18.745 18.745-49.137 0-67.882zM112 160c-26.51 0-48-21.49-48-48s21.49-48 48-48 48 21.49 48 48-21.49 48-48 48zm513.941 133.823L421.823 497.941c-18.745 18.745-49.137 18.745-67.882 0l-.36-.36L527.64 323.522c16.999-16.999 26.36-39.6 26.36-63.64s-9.362-46.641-26.36-63.64L331.397 0h48.721a48 48 0 0 1 33.941 14.059l211.882 211.882c18.745 18.745 18.745 49.137 0 67.882z"/></svg>&nbsp;<a href="/tags/ai/">AI</a>,&nbsp;<a href="/tags/codex/">Codex</a>,&nbsp;<a href="/tags/matt-pocock/">Matt Pocock</a>,&nbsp;<a href="/tags/tdd/">TDD</a></section>
+        <section class="print:!tw-hidden">
+            <span><button class="tw-text-fgColor-link-muted hover:tw-text-fgColor-link-muted-hover" onclick="window.history.back();">返回</button></span>&nbsp;|&nbsp;<span><a href="/">主页</a></span>
+        </section>
+    </div>
+
+    <div class="post-nav print:tw-hidden"><a href="/llm-windows%E9%83%A8%E7%BD%B2qwen/" class="prev" rel="prev" title="LLM Windows 部署 Qwen"><svg class="icon"
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M31.7 239l136-136c9.4-9.4 24.6-9.4 33.9 0l22.6 22.6c9.4 9.4 9.4 24.6 0 33.9L127.9 256l96.4 96.4c9.4 9.4 9.4 24.6 0 33.9L201.7 409c-9.4 9.4-24.6 9.4-33.9 0l-136-136c-9.5-9.4-9.5-24.6-.1-34z"/></svg>LLM Windows 部署 Qwen</a></div>
+</div>
+</article></div>
+        </main><footer class="footer">
+        <div class="footer-container"><div class="footer-line"><svg class="icon"
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M256 8C119.033 8 8 119.033 8 256s111.033 248 248 248 248-111.033 248-248S392.967 8 256 8zm0 448c-110.532 0-200-89.451-200-200 0-110.531 89.451-200 200-200 110.532 0 200 89.451 200 200 0 110.532-89.451 200-200 200zm107.351-101.064c-9.614 9.712-45.53 41.396-104.065 41.396-82.43 0-140.484-61.425-140.484-141.567 0-79.152 60.275-139.401 139.762-139.401 55.531 0 88.738 26.62 97.593 34.779a11.965 11.965 0 0 1 1.936 15.322l-18.155 28.113c-3.841 5.95-11.966 7.282-17.499 2.921-8.595-6.776-31.814-22.538-61.708-22.538-48.303 0-77.916 35.33-77.916 80.082 0 41.589 26.888 83.692 78.277 83.692 32.657 0 56.843-19.039 65.726-27.225 5.27-4.857 13.596-4.039 17.82 1.738l19.865 27.17a11.947 11.947 0 0 1-1.152 15.518z"/></svg>2024 - 2026<span class="author">&nbsp;<a href="/" target="_blank" rel="noopener noreferrer">ziran</a></span>&nbsp;|&nbsp;<span class="license"><a rel="license external nofollow noopener noreffer" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank">CC BY-NC 4.0</a></span></div>
+            <div class="footer-line"></div>
+            <div class="footer-line">
+            </div>
+        </div></footer></div>
+
+    <div id="fixed-buttons" class="print:!tw-hidden"><a href="#back-to-top" id="back-to-top-button" class="fixed-button tw-transition-opacity tw-opacity-0" title="回到顶部">
+            <svg class="icon"
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M34.9 289.5l-22.2-22.2c-9.4-9.4-9.4-24.6 0-33.9L207 39c9.4-9.4 24.6-9.4 33.9 0l194.3 194.3c9.4 9.4 9.4 24.6 0 33.9L413 289.4c-9.5 9.5-25 9.3-34.3-.4L264 168.6V456c0 13.3-10.7 24-24 24h-32c-13.3 0-24-10.7-24-24V168.6L69.2 289.1c-9.3 9.8-24.8 10-34.3.4z"/></svg>
+        </a></div><div id="cookieconsent-container"></div><link rel="stylesheet" href="/lib/katex/katex.min.css"><link rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'" href="/lib/katex/copy-tex.min.css">
+        <noscript><link rel="stylesheet" href="/lib/katex/copy-tex.min.css"></noscript><link rel="stylesheet" href="/lib/cookieconsent/cookieconsent.min.css">
+<script>window.config={"autocomplete.min.js":"/lib/autocomplete/autocomplete.min.js","comment":{},"cookieconsent":{"content":{"dismiss":"同意","link":"了解更多","message":"本网站使用 Cookies 来改善您的浏览体验."},"enable":true,"palette":{"button":{"background":"#f0f0f0"},"popup":{"background":"#1aa3ff"}},"theme":"edgeless"},"fuse.min.js":"/lib/fuse/fuse.min.js","math":{"delimiters":[{"display":true,"left":"$$","right":"$$"},{"display":true,"left":"\\[","right":"\\]"},{"display":false,"left":"$","right":"$"},{"display":false,"left":"\\(","right":"\\)"}],"strict":false},"search":{"distance":100,"findAllMatches":false,"fuseIndexURL":"/index.json","highlightTag":"em","ignoreFieldNorm":false,"ignoreLocation":false,"isCaseSensitive":false,"location":0,"maxResultLength":10,"minMatchCharLength":2,"noResultsFound":"没有找到结果","snippetLength":50,"threshold":0.3,"type":"fuse","useExtendedSearch":false},"sharerjs":true,"table":{"sort":true}};</script><script
+    src="/lib/tablesort/tablesort.min.js"
+    
+  ></script><script
+    src="/lib/sharer/sharer.min.js"
+    
+  ></script><script
+    src="/lib/katex/katex.min.js"
+    
+      defer
+    
+  ></script><script
+    src="/lib/katex/auto-render.min.js"
+    
+      defer
+    
+  ></script><script
+    src="/lib/katex/copy-tex.min.js"
+    
+      defer
+    
+  ></script><script
+    src="/lib/katex/mhchem.min.js"
+    
+      defer
+    
+  ></script><script
+    src="/js/katex.min.js"
+    
+      defer
+    
+  ></script><script
+    src="/lib/cookieconsent/cookieconsent.min.js"
+    
+      defer
+    
+  ></script><script
+    src="/js/cookieconsent.min.js"
+    
+      defer
+    
+  ></script><script
+    src="/js/theme.min.js"
+    
+      defer
+    
+  ></script>
+    
+    <script type="speculationrules">
+        {
+          "prerender": [
+            {
+              "where": { "href_matches": "/*" },
+              "eagerness": "moderate"
+            }
+          ]
+        }
+    </script>
+      
+</body>
+
+</html>
