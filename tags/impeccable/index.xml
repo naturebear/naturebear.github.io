@@ -1,15 +1,15 @@
 <rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
     <channel>
         <title>Impeccable - 标签 - natural site</title>
-        <link>https://naturebear.github.io/tags/impeccable/</link>
+        <link>http://localhost:1313/tags/impeccable/</link>
         <description>Impeccable - 标签 - natural site</description>
         <generator>Hugo -- gohugo.io</generator><language>zh-CN</language><managingEditor>edsiward100@163.com (ziran)</managingEditor>
-            <webMaster>edsiward100@163.com (ziran)</webMaster><lastBuildDate>Wed, 09 Dec 2026 00:00:00 &#43;0000</lastBuildDate><atom:link href="https://naturebear.github.io/tags/impeccable/" rel="self" type="application/rss+xml" /><item>
+            <webMaster>edsiward100@163.com (ziran)</webMaster><lastBuildDate>Wed, 09 Dec 2026 00:00:00 &#43;0000</lastBuildDate><atom:link href="http://localhost:1313/tags/impeccable/" rel="self" type="application/rss+xml" /><item>
     <title>Impeccable 实战：在 uni-app 项目中逐步改善 UI</title>
-    <link>https://naturebear.github.io/impeccable-guide/</link>
+    <link>http://localhost:1313/impeccable-guide/</link>
     <pubDate>Wed, 09 Dec 2026 00:00:00 &#43;0000</pubDate><author>
         <name>ziran</name>
-    </author><guid>https://naturebear.github.io/impeccable-guide/</guid>
+    </author><guid>http://localhost:1313/impeccable-guide/</guid>
     <description><![CDATA[<p>一个 uni-app 订单列表已经能查询、筛选和跳转详情，但页面用起来仍然费劲：订单状态不醒目，金额和备注挤在一起，每张卡片都有几个同样显眼的按钮。此时，对 AI 说「帮我美化一下」，很容易得到一套新的配色，却没有解决用户找不到重点的问题。</p>
 <p>Impeccable 提供了一套面向编码 Agent 的设计工作流程。我们可以明确要求它审查视觉层级、调整布局、补齐异常状态，再检查实际呈现。本文就用这个订单列表，演示怎样把它用进正在开发的项目。</p>]]></description>
 </item></channel>

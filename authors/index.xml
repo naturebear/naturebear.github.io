@@ -1,8 +1,8 @@
 <rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
     <channel>
         <title>Authors - 作者 - natural site</title>
-        <link>https://naturebear.github.io/authors/</link>
+        <link>http://localhost:1313/authors/</link>
         <description>Authors - 作者 - natural site</description>
         <generator>Hugo -- gohugo.io</generator><language>zh-CN</language><managingEditor>edsiward100@163.com (ziran)</managingEditor>
-            <webMaster>edsiward100@163.com (ziran)</webMaster><atom:link href="https://naturebear.github.io/authors/" rel="self" type="application/rss+xml" /></channel>
+            <webMaster>edsiward100@163.com (ziran)</webMaster><atom:link href="http://localhost:1313/authors/" rel="self" type="application/rss+xml" /></channel>
 </rss>
