@@ -20,12 +20,12 @@
       lab.querySelector('[data-range-label]').hidden = false;
       const result = lab.querySelector('[data-range-result]');
       result.hidden = false;
-      const messages = ['知道谁在什么时候试用，但还不知道入口。','知道入口和行动，但还没读到试行范围与期限。','已经掌握行动、期限和适用范围。','还知道出错时去哪里寻求帮助。','完整读完，知道后续如何决定推广范围。'];
+      const messages = ['知道建议是什么，还不知道具体怎样做。','知道会前怎样准备，但还没看到会上怎样安排。','已经掌握会前准备和会议安排。','还知道紧急情况的处理边界。','完整读完，知道怎样检查试行是否有用。'];
       const update = () => {
         const n = Number(slider.value);
         lab.querySelector('output').textContent = String(n);
         lab.querySelectorAll('.lab-priority li').forEach((item, i) => { item.classList.toggle('is-read', i < n); item.classList.toggle('is-unread', i >= n); });
-        result.textContent = `读到第 ${n} 段：${messages[n - 1]} 划线部分表示尚未阅读。`;
+        result.textContent = `读到第 ${n} 段：${messages[n - 1]} 标有“未读”的部分还没有读到。`;
       };
       slider.addEventListener('input', update); update();
     }
