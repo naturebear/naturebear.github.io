@@ -4,7 +4,14 @@
         <link>https://naturebear.github.io/tags/ai/</link>
         <description>AI - 标签 - natural site</description>
         <generator>Hugo -- gohugo.io</generator><language>zh-CN</language><managingEditor>edsiward100@163.com (ziran)</managingEditor>
-            <webMaster>edsiward100@163.com (ziran)</webMaster><lastBuildDate>Wed, 09 Dec 2026 00:00:00 &#43;0000</lastBuildDate><atom:link href="https://naturebear.github.io/tags/ai/" rel="self" type="application/rss+xml" /><item>
+            <webMaster>edsiward100@163.com (ziran)</webMaster><lastBuildDate>Wed, 09 Dec 2026 12:00:00 &#43;0800</lastBuildDate><atom:link href="https://naturebear.github.io/tags/ai/" rel="self" type="application/rss+xml" /><item>
+    <title>让 AI 做编辑：一份可以动手试的写作工作台</title>
+    <link>https://naturebear.github.io/slop-machine-editor/</link>
+    <pubDate>Wed, 09 Dec 2026 12:00:00 &#43;0800</pubDate><author>
+        <name>ziran</name>
+    </author><guid>https://naturebear.github.io/slop-machine-editor/</guid>
+    <description><![CDATA[<p>让模型写一篇文章很容易，判断这篇文章值不值得读却很费劲。我的做法是把问题缩小：先确定读者缺什么，再让工具帮我检查表达。本文把这件事做成几个可以操作的小实验。</p>]]></description>
+</item><item>
     <title>Impeccable 实战：在 uni-app 项目中逐步改善 UI</title>
     <link>https://naturebear.github.io/impeccable-guide/</link>
     <pubDate>Wed, 09 Dec 2026 00:00:00 &#43;0000</pubDate><author>

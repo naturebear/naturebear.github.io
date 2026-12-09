@@ -4,7 +4,14 @@
         <link>https://naturebear.github.io/posts/</link>
         <description>所有文章 | natural site</description>
         <generator>Hugo -- gohugo.io</generator><language>zh-CN</language><managingEditor>edsiward100@163.com (ziran)</managingEditor>
-            <webMaster>edsiward100@163.com (ziran)</webMaster><lastBuildDate>Wed, 09 Dec 2026 00:00:00 &#43;0000</lastBuildDate><atom:link href="https://naturebear.github.io/posts/" rel="self" type="application/rss+xml" /><item>
+            <webMaster>edsiward100@163.com (ziran)</webMaster><lastBuildDate>Wed, 09 Dec 2026 12:00:00 &#43;0800</lastBuildDate><atom:link href="https://naturebear.github.io/posts/" rel="self" type="application/rss+xml" /><item>
+    <title>让 AI 做编辑：一份可以动手试的写作工作台</title>
+    <link>https://naturebear.github.io/slop-machine-editor/</link>
+    <pubDate>Wed, 09 Dec 2026 12:00:00 &#43;0800</pubDate><author>
+        <name>ziran</name>
+    </author><guid>https://naturebear.github.io/slop-machine-editor/</guid>
+    <description><![CDATA[<p>让模型写一篇文章很容易，判断这篇文章值不值得读却很费劲。我的做法是把问题缩小：先确定读者缺什么，再让工具帮我检查表达。本文把这件事做成几个可以操作的小实验。</p>]]></description>
+</item><item>
     <title>Impeccable 实战：在 uni-app 项目中逐步改善 UI</title>
     <link>https://naturebear.github.io/impeccable-guide/</link>
     <pubDate>Wed, 09 Dec 2026 00:00:00 &#43;0000</pubDate><author>
@@ -70,12 +77,5 @@
         <name>ziran</name>
     </author><guid>https://naturebear.github.io/%E5%9F%BA%E4%BA%8Ehugo%E6%90%AD%E5%BB%BA%E4%B8%AA%E4%BA%BA%E5%8D%9A%E5%AE%A2/</guid>
     <description><![CDATA[🚀 Hugo Quick Start 🚀 本文参考： Hugo快速开始中文文档 第一步：安装Hugo 下载所需操作系统对应的版本，本文以windows为例，因此下载 hugo_ex]]></description>
-</item><item>
-    <title>natural site</title>
-    <link>https://naturebear.github.io/about/</link>
-    <pubDate>Sat, 01 Jun 2024 16:13:09 &#43;0800</pubDate><author>
-        <name>ziran</name>
-    </author><guid>https://naturebear.github.io/about/</guid>
-    <description><![CDATA[🎉 欢迎来到我的博客！ 这个小小的网络空间创建于2024年6月1日，旨在记录学习心得、分享阅读体验，并偶尔探讨一些我认为有趣或有价值的话题。 技术]]></description>
 </item></channel>
 </rss>
