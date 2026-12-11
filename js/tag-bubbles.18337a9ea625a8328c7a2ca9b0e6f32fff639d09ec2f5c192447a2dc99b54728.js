@@ -1,0 +1,180 @@
+(() => {
+  const containers = document.querySelectorAll('[data-tag-bubbles]');
+  if (!containers.length || !window.d3?.hierarchy || !window.d3?.pack) return;
+
+  const svgNamespace = 'http://www.w3.org/2000/svg';
+  const palette = [
+    '#3867d6', '#20a58a', '#d98516', '#b456c8',
+    '#2988c8', '#d85668', '#6676c9', '#59923c',
+    '#b76533', '#8a62b8', '#168f9d', '#c04f87',
+    '#7162a8', '#a37916', '#3979a8', '#a64f42'
+  ];
+
+  const svgElement = (name, attributes = {}) => {
+    const element = document.createElementNS(svgNamespace, name);
+    Object.entries(attributes).forEach(([key, value]) => element.setAttribute(key, value));
+    return element;
+  };
+
+  const weightedLength = (value) => Array.from(value).reduce(
+    (length, character) => length + (character.codePointAt(0) > 255 ? 1 : 0.62),
+    0
+  );
+
+  containers.forEach((container) => {
+    const chart = container.querySelector('.tag-bubble-chart');
+    const fallback = container.querySelector('.tag-bubble-fallback');
+    const links = Array.from(fallback?.querySelectorAll('a[data-tag-name]') || []);
+    if (!chart || !fallback || !links.length) return;
+
+    const data = links.map((link) => ({
+      name: link.dataset.tagName,
+      count: Number(link.dataset.tagCount),
+      url: link.href
+    })).filter((item) => item.name && item.count > 0);
+
+    if (!data.length) return;
+
+    const svg = svgElement('svg', {
+      class: 'tag-bubble-svg',
+      role: 'group',
+      'aria-label': `共 ${data.length} 个标签，气泡面积按文章数量映射`
+    });
+    const tooltip = document.createElement('div');
+    tooltip.className = 'tag-bubble-tooltip';
+    tooltip.hidden = true;
+    tooltip.setAttribute('role', 'status');
+    chart.replaceChildren(svg, tooltip);
+
+    const hideTooltip = () => {
+      tooltip.hidden = true;
+    };
+
+    const showTooltip = (event, anchor, item) => {
+      tooltip.textContent = `${item.name} · ${item.count} 篇文章`;
+      tooltip.hidden = false;
+
+      const chartBox = chart.getBoundingClientRect();
+      let left;
+      let top;
+
+      if (event.type === 'focus') {
+        const anchorBox = anchor.getBoundingClientRect();
+        left = anchorBox.left - chartBox.left + anchorBox.width / 2 - tooltip.offsetWidth / 2;
+        top = anchorBox.top - chartBox.top - tooltip.offsetHeight - 8;
+      } else {
+        left = event.clientX - chartBox.left + 12;
+        top = event.clientY - chartBox.top + 12;
+      }
+
+      left = Math.max(8, Math.min(left, chart.clientWidth - tooltip.offsetWidth - 8));
+      top = Math.max(8, Math.min(top, chart.clientHeight - tooltip.offsetHeight - 8));
+      tooltip.style.left = `${left}px`;
+      tooltip.style.top = `${top}px`;
+    };
+
+    let lastWidth = 0;
+
+    const render = () => {
+      const width = Math.max(260, Math.round(chart.clientWidth));
+      if (Math.abs(width - lastWidth) < 2 && svg.childElementCount) return;
+      lastWidth = width;
+
+      const height = Math.round(Math.max(360, Math.min(620, width * 0.62)));
+      const root = window.d3.hierarchy({ children: data })
+        .sum((item) => item.count)
+        .sort((a, b) => b.value - a.value || a.data.name.localeCompare(b.data.name));
+
+      window.d3.pack()
+        .size([width, height])
+        .padding(Math.max(5, Math.min(10, width * 0.009)))(root);
+
+      svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+      svg.setAttribute('width', width);
+      svg.setAttribute('height', height);
+      svg.replaceChildren();
+      hideTooltip();
+
+      root.leaves().forEach((node, index) => {
+        const item = node.data;
+        const radius = node.r;
+        const anchor = svgElement('a', {
+          href: item.url,
+          class: 'tag-bubble-link',
+          transform: `translate(${node.x}, ${node.y})`,
+          tabindex: '0',
+          'aria-label': `${item.name}，${item.count} 篇文章`
+        });
+
+        const title = svgElement('title');
+        title.textContent = `${item.name}：${item.count} 篇文章`;
+        anchor.appendChild(title);
+
+        const circle = svgElement('circle', {
+          r: radius,
+          class: 'tag-bubble-circle',
+          fill: palette[index % palette.length]
+        });
+        anchor.appendChild(circle);
+
+        let labelLines = [item.name];
+        let nameSize = Math.min(17, radius * 0.32, (radius * 1.6) / weightedLength(item.name));
+        const words = item.name.trim().split(/\s+/);
+        if (nameSize < 7 && words.length > 1) {
+          labelLines = words;
+          const longestLine = Math.max(...words.map(weightedLength));
+          nameSize = Math.min(17, radius * 0.32, (radius * 1.6) / longestLine);
+        }
+        const showName = radius >= 18 && nameSize >= 6.5;
+        const countSize = Math.max(9, Math.min(15, radius * 0.28));
+
+        if (showName) {
+          labelLines.forEach((line, lineIndex) => {
+            const baseline = labelLines.length === 1
+              ? (radius >= 25 ? -2 : 3)
+              : (lineIndex * 1.1 - 0.55) * nameSize;
+            const nameText = svgElement('text', {
+              class: 'tag-bubble-name',
+              'text-anchor': 'middle',
+              y: baseline,
+              'font-size': nameSize
+            });
+            nameText.textContent = line;
+            anchor.appendChild(nameText);
+          });
+        }
+
+        if (radius >= 13) {
+          const lastNameBaseline = labelLines.length === 1 ? -2 : 0.55 * nameSize;
+          const countText = svgElement('text', {
+            class: 'tag-bubble-count',
+            'text-anchor': 'middle',
+            y: showName && radius >= 25 ? lastNameBaseline + countSize + 3 : 4,
+            'font-size': countSize
+          });
+          countText.textContent = item.count;
+          anchor.appendChild(countText);
+        }
+
+        const show = (event) => showTooltip(event, anchor, item);
+        anchor.addEventListener('mouseenter', show);
+        anchor.addEventListener('mousemove', show);
+        anchor.addEventListener('mouseleave', hideTooltip);
+        anchor.addEventListener('focus', show);
+        anchor.addEventListener('blur', hideTooltip);
+        svg.appendChild(anchor);
+      });
+    };
+
+    render();
+    fallback.hidden = true;
+    fallback.setAttribute('aria-hidden', 'true');
+
+    let resizeTimer = 0;
+    const observer = new ResizeObserver(() => {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(render, 100);
+    });
+    observer.observe(chart);
+  });
+})();
