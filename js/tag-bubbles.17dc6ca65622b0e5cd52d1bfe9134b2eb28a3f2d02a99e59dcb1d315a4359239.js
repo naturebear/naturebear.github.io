@@ -103,11 +103,6 @@
       hideTooltip();
 
       const leaves = root.leaves();
-      const entranceOrder = new Map(
-        leaves.slice()
-          .sort((a, b) => b.r - a.r)
-          .map((node, order) => [node, order])
-      );
 
       leaves.forEach((node, index) => {
         const item = node.data;
@@ -127,7 +122,6 @@
         const motion = svgElement('g', { class: 'tag-bubble-motion' });
         if (animateEntrance) {
           motion.classList.add('tag-bubble-motion--enter');
-          motion.style.setProperty('--enter-delay', `${entranceOrder.get(node) * 30}ms`);
           motion.addEventListener('animationend', () => {
             motion.classList.remove('tag-bubble-motion--enter');
           }, { once: true });
