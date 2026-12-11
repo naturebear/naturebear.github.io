@@ -6,11 +6,10 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="robots" content="noodp" /><title>Impeccable 实战：在 uni-app 项目中逐步改善 UI - natural site</title><meta name="Description" content="💻 📙 🎱 🛹 🎯 🎦 🏝️"><meta property="og:url" content="https://naturebear.github.io/impeccable-guide/">
+    <meta name="robots" content="noodp" /><title>Impeccable 实战：在 uni-app 项目中逐步改善 UI - natural site</title><meta name="Description" content="以 uni-app 订单列表为例，介绍如何运用 Impeccable 的视觉层级、布局与异常状态检查流程逐步改善界面。"><meta property="og:url" content="https://naturebear.github.io/impeccable-guide/">
   <meta property="og:site_name" content="natural site">
   <meta property="og:title" content="Impeccable 实战：在 uni-app 项目中逐步改善 UI">
-  <meta property="og:description" content="一个 uni-app 订单列表已经能查询、筛选和跳转详情，但页面用起来仍然费劲：订单状态不醒目，金额和备注挤在一起，每张卡片都有几个同样显眼的按钮。此时，对 AI 说「帮我美化一下」，很容易得到一套新的配色，却没有解决用户找不到重点的问题。
-Impeccable 提供了一套面向编码 Agent 的设计工作流程。我们可以明确要求它审查视觉层级、调整布局、补齐异常状态，再检查实际呈现。本文就用这个订单列表，演示怎样把它用进正在开发的项目。">
+  <meta property="og:description" content="以 uni-app 订单列表为例，介绍如何运用 Impeccable 的视觉层级、布局与异常状态检查流程逐步改善界面。">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:type" content="article">
     <meta property="article:section" content="posts">
@@ -20,13 +19,12 @@ Impeccable 提供了一套面向编码 Agent 的设计工作流程。我们可�
     <meta property="article:tag" content="Agent Skills">
     <meta property="article:tag" content="Impeccable">
     <meta property="article:tag" content="Uni-App">
-    <meta property="og:image" content="https://naturebear.github.io/imgs/%E6%A4%B0%E5%AD%90%E6%A0%91.svg">
+    <meta property="og:image" content="https://naturebear.github.io/imgs/default-social-card.png">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://naturebear.github.io/imgs/%E6%A4%B0%E5%AD%90%E6%A0%91.svg">
+  <meta name="twitter:image" content="https://naturebear.github.io/imgs/default-social-card.png">
   <meta name="twitter:title" content="Impeccable 实战：在 uni-app 项目中逐步改善 UI">
-  <meta name="twitter:description" content="一个 uni-app 订单列表已经能查询、筛选和跳转详情，但页面用起来仍然费劲：订单状态不醒目，金额和备注挤在一起，每张卡片都有几个同样显眼的按钮。此时，对 AI 说「帮我美化一下」，很容易得到一套新的配色，却没有解决用户找不到重点的问题。
-Impeccable 提供了一套面向编码 Agent 的设计工作流程。我们可以明确要求它审查视觉层级、调整布局、补齐异常状态，再检查实际呈现。本文就用这个订单列表，演示怎样把它用进正在开发的项目。">
+  <meta name="twitter:description" content="以 uni-app 订单列表为例，介绍如何运用 Impeccable 的视觉层级、布局与异常状态检查流程逐步改善界面。">
 <meta name="application-name" content="natural site">
 <meta name="apple-mobile-web-app-title" content="natural site">
 
@@ -39,14 +37,14 @@ Impeccable 提供了一套面向编码 Agent 的设计工作流程。我们可�
         "mainEntityOfPage": {
             "@type": "WebPage",
             "@id": "https://naturebear.github.io/impeccable-guide/"
-        },"genre": "posts","keywords":["AI","Agent Skills","Impeccable","uni-app"],"wordcount":  4226 ,
+        },"image": ["https://naturebear.github.io/imgs/default-social-card.png"],"genre": "posts","keywords":["AI","Agent Skills","Impeccable","uni-app"],"wordcount":  4226 ,
         "url": "https://naturebear.github.io/impeccable-guide/","datePublished": "2026-12-09T00:00:00+08:00","dateModified": "2026-12-09T00:00:00+00:00","publisher": {
             "@type": "Organization",
-            "name": ""},"author": {
+            "name": "ziran","logo": "https://naturebear.github.io/imgs/stars/solar-system.png"},"author": {
                 "@type": "Person",
                 "name": "ziran",
-                "url": "/"
-            },"description": ""
+                "url": "https://naturebear.github.io/"
+            },"description": "以 uni-app 订单列表为例，介绍如何运用 Impeccable 的视觉层级、布局与异常状态检查流程逐步改善界面。"
     }</script></head>
 
 
@@ -95,7 +93,8 @@ Impeccable 提供了一套面向编码 Agent 的设计工作流程。我们可�
             <div class="menu-inner"><a class="menu-item"
                     href="/posts/"  title="文章" > 文章 </a><a class="menu-item"
                     href="/tags/"  title="标签" > 标签 </a><a class="menu-item"
-                    href="/categories/"  title="分类" > 分类 </a><span class="menu-item delimiter"></span><span class="menu-item search" id="search-desktop">
+                    href="/categories/"  title="分类" > 分类 </a><a class="menu-item"
+                    href="/about/"  title="关于 natural site" > 关于 </a><span class="menu-item delimiter"></span><span class="menu-item search" id="search-desktop">
                     <input type="text"
                         placeholder="搜索文章标题或内容..."
                         id="search-input-desktop">
@@ -148,7 +147,7 @@ Impeccable 提供了一套面向编码 Agent 的设计工作流程。我们可�
                 <button class="search-cancel" id="search-cancel-mobile">
                     取消
                 </button>
-            </div><a class="menu-item" href="/posts/" title="文章" >文章</a><a class="menu-item" href="/tags/" title="标签" >标签</a><a class="menu-item" href="/categories/" title="分类" >分类</a><button class="menu-item theme-switch tw-w-full" aria-label="切换主题">
+            </div><a class="menu-item" href="/posts/" title="文章" >文章</a><a class="menu-item" href="/tags/" title="标签" >标签</a><a class="menu-item" href="/categories/" title="分类" >分类</a><a class="menu-item" href="/about/" title="关于 natural site" >关于</a><button class="menu-item theme-switch tw-w-full" aria-label="切换主题">
                 <svg class="icon"
     xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M8 256c0 136.966 111.033 248 248 248s248-111.034 248-248S392.966 8 256 8 8 119.033 8 256zm248 184V72c101.705 0 184 82.311 184 184 0 101.705-82.311 184-184 184z"/></svg>
             </button></div>
