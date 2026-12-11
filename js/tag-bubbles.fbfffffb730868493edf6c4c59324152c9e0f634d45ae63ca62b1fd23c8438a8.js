@@ -76,18 +76,33 @@
       tooltip.classList.add('is-visible');
     };
 
-    let entrancePlayed = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const precisePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+    let entrancePlayed = reduceMotion.matches;
     let lastWidth = 0;
     let lastHeight = 0;
+    let bubbles = [];
+    let dynamicsFrame = 0;
+    let dynamicsReadyAt = 0;
+    let lastFrameAt = 0;
+    let hoveredBubble = null;
+    let focusedBubble = null;
+    const pointer = { active: false, x: 0, y: 0 };
 
-    const render = () => {
+    const render = (force = false) => {
       const width = Math.max(260, Math.round(chart.clientWidth));
       const height = Math.max(360, Math.round(chart.clientHeight));
-      if (Math.abs(width - lastWidth) < 2 && Math.abs(height - lastHeight) < 2 && svg.childElementCount) return;
+      if (!force && Math.abs(width - lastWidth) < 2 && Math.abs(height - lastHeight) < 2 && svg.childElementCount) return;
+      stopDynamics();
+      bubbles = [];
+      hoveredBubble = null;
+      focusedBubble = null;
+      pointer.active = false;
       lastWidth = width;
       lastHeight = height;
-      const animateEntrance = !entrancePlayed;
+      const animateEntrance = !entrancePlayed && !reduceMotion.matches;
       entrancePlayed = true;
+      dynamicsReadyAt = performance.now() + (animateEntrance ? 320 : 0);
       const root = window.d3.hierarchy({ children: data })
         .sum((item) => item.count)
         .sort((a, b) => b.value - a.value || a.data.name.localeCompare(b.data.name));
@@ -114,6 +129,17 @@
           tabindex: '0',
           'aria-label': `${item.name}，${item.count} 篇文章`
         });
+
+        const bubble = {
+          anchor,
+          x: node.x,
+          y: node.y,
+          radius,
+          offsetX: 0,
+          offsetY: 0,
+          phase: index * 0.83 + 0.4
+        };
+        bubbles.push(bubble);
 
         const title = svgElement('title');
         title.textContent = `${item.name}：${item.count} 篇文章`;
@@ -174,15 +200,142 @@
           motion.appendChild(countText);
         }
 
-        const show = (event) => showTooltip(event, anchor, item);
-        anchor.addEventListener('mouseenter', show);
-        anchor.addEventListener('mousemove', show);
-        anchor.addEventListener('mouseleave', hideTooltip);
-        anchor.addEventListener('focus', show);
-        anchor.addEventListener('blur', hideTooltip);
+        const holdWithMouse = (event) => {
+          hoveredBubble = bubble;
+          anchor.classList.add('is-held');
+          showTooltip(event, anchor, item);
+        };
+        const releaseMouse = () => {
+          if (hoveredBubble === bubble) hoveredBubble = null;
+          anchor.classList.toggle('is-held', focusedBubble === bubble);
+          hideTooltip();
+        };
+        const holdWithKeyboard = (event) => {
+          focusedBubble = bubble;
+          anchor.classList.add('is-held');
+          showTooltip(event, anchor, item);
+        };
+        const releaseKeyboard = () => {
+          if (focusedBubble === bubble) focusedBubble = null;
+          anchor.classList.toggle('is-held', hoveredBubble === bubble);
+          hideTooltip();
+        };
+        anchor.addEventListener('mouseenter', holdWithMouse);
+        anchor.addEventListener('mousemove', (event) => showTooltip(event, anchor, item));
+        anchor.addEventListener('mouseleave', releaseMouse);
+        anchor.addEventListener('focus', holdWithKeyboard);
+        anchor.addEventListener('blur', releaseKeyboard);
         svg.appendChild(anchor);
       });
+      startDynamics();
     };
+
+    const setBubblePosition = (bubble) => {
+      bubble.anchor.setAttribute(
+        'transform',
+        `translate(${bubble.x + bubble.offsetX}, ${bubble.y + bubble.offsetY})`
+      );
+    };
+
+    const stopDynamics = () => {
+      if (dynamicsFrame) window.cancelAnimationFrame(dynamicsFrame);
+      dynamicsFrame = 0;
+      lastFrameAt = 0;
+    };
+
+    const resetDynamics = () => {
+      bubbles.forEach((bubble) => {
+        bubble.offsetX = 0;
+        bubble.offsetY = 0;
+        setBubblePosition(bubble);
+      });
+    };
+
+    const animateDynamics = (time) => {
+      dynamicsFrame = 0;
+      if (reduceMotion.matches || !precisePointer.matches || document.hidden || !bubbles.length) {
+        lastFrameAt = 0;
+        return;
+      }
+
+      dynamicsFrame = window.requestAnimationFrame(animateDynamics);
+      if (time < dynamicsReadyAt) {
+        lastFrameAt = time;
+        return;
+      }
+
+      const delta = Math.min(40, Math.max(8, time - (lastFrameAt || time - 16.67)));
+      const smoothing = 1 - Math.pow(0.86, delta / 16.67);
+      const elapsed = time / 1000;
+      lastFrameAt = time;
+
+      bubbles.forEach((bubble) => {
+        if (bubble === hoveredBubble || bubble === focusedBubble) return;
+
+        const floatRange = Math.min(4.5, Math.max(2, bubble.radius * 0.07));
+        let targetX = Math.sin(elapsed * 0.62 + bubble.phase) * floatRange;
+        let targetY = Math.cos(elapsed * 0.48 + bubble.phase * 1.31) * floatRange;
+
+        if (pointer.active) {
+          const deltaX = pointer.x - (bubble.x + bubble.offsetX);
+          const deltaY = pointer.y - (bubble.y + bubble.offsetY);
+          const distance = Math.hypot(deltaX, deltaY);
+          const influence = Math.min(240, Math.max(150, bubble.radius * 3.2));
+
+          if (distance > 1 && distance < influence) {
+            const proximity = Math.pow(1 - distance / influence, 2);
+            const pull = Math.min(14, Math.max(7, bubble.radius * 0.22)) * proximity;
+            targetX += (deltaX / distance) * pull;
+            targetY += (deltaY / distance) * pull;
+          }
+        }
+
+        bubble.offsetX += (targetX - bubble.offsetX) * smoothing;
+        bubble.offsetY += (targetY - bubble.offsetY) * smoothing;
+        setBubblePosition(bubble);
+      });
+    };
+
+    const startDynamics = () => {
+      if (dynamicsFrame || reduceMotion.matches || !precisePointer.matches || document.hidden || !bubbles.length) return;
+      lastFrameAt = 0;
+      dynamicsFrame = window.requestAnimationFrame(animateDynamics);
+    };
+
+    const syncDynamics = () => {
+      if (reduceMotion.matches || !precisePointer.matches) {
+        stopDynamics();
+        resetDynamics();
+      } else {
+        startDynamics();
+      }
+    };
+
+    chart.addEventListener('pointermove', (event) => {
+      if (event.pointerType && event.pointerType !== 'mouse') {
+        pointer.active = false;
+        return;
+      }
+      const chartBox = chart.getBoundingClientRect();
+      if (!chartBox.width || !chartBox.height) return;
+      pointer.x = (event.clientX - chartBox.left) * (lastWidth / chartBox.width);
+      pointer.y = (event.clientY - chartBox.top) * (lastHeight / chartBox.height);
+      pointer.active = true;
+    });
+    chart.addEventListener('pointerleave', () => { pointer.active = false; });
+    chart.addEventListener('pointercancel', () => { pointer.active = false; });
+    reduceMotion.addEventListener('change', syncDynamics);
+    precisePointer.addEventListener('change', syncDynamics);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stopDynamics();
+      else startDynamics();
+    });
+    window.addEventListener('pagehide', stopDynamics);
+    window.addEventListener('pageshow', (event) => {
+      if (!event.persisted) return;
+      entrancePlayed = reduceMotion.matches;
+      render(true);
+    });
 
     render();
     fallback.hidden = true;
