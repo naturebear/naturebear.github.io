@@ -10,7 +10,6 @@
   let frame = 0;
 
   const resetInlineLayout = () => {
-    sidebar.style.removeProperty('height');
     slot.style.removeProperty('padding-top');
   };
 
@@ -29,7 +28,6 @@
     const topOffset = Math.max(0, firstPostBox.top - mainTop);
 
     slot.style.paddingTop = `${topOffset}px`;
-    sidebar.style.height = `${firstPostBox.height}px`;
   };
 
   const scheduleSync = () => {
