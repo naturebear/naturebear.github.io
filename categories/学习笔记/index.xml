@@ -1,15 +1,15 @@
 <rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
     <channel>
         <title>学习笔记 - 分类 - natural site</title>
-        <link>http://localhost:1313/categories/%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/</link>
+        <link>https://naturebear.github.io/categories/%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/</link>
         <description>学习笔记 - 分类 - natural site</description>
         <generator>Hugo -- gohugo.io</generator><language>zh-CN</language><managingEditor>edsiward100@163.com (ziran)</managingEditor>
-            <webMaster>edsiward100@163.com (ziran)</webMaster><lastBuildDate>Wed, 09 Dec 2026 12:00:00 &#43;0800</lastBuildDate><atom:link href="http://localhost:1313/categories/%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" rel="self" type="application/rss+xml" /><item>
+            <webMaster>edsiward100@163.com (ziran)</webMaster><lastBuildDate>Wed, 09 Dec 2026 12:00:00 &#43;0800</lastBuildDate><atom:link href="https://naturebear.github.io/categories/%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" rel="self" type="application/rss+xml" /><item>
     <title>AI 写起文章像电梯音乐，却是个好编辑</title>
-    <link>http://localhost:1313/slop-machine-editor/</link>
+    <link>https://naturebear.github.io/slop-machine-editor/</link>
     <pubDate>Wed, 09 Dec 2026 12:00:00 &#43;0800</pubDate><author>
         <name>ziran</name>
-    </author><guid>http://localhost:1313/slop-machine-editor/</guid>
+    </author><guid>https://naturebear.github.io/slop-machine-editor/</guid>
     <description><![CDATA[<p>Felix Rieseberg 过去学德国文学，如今在 Anthropic 做 Claude。他见过模型在许多曾被认为很难攻克的领域取得进展，对 AI 写作的未来并不悲观。但眼下，让模型一口气写出一篇他愿意读完的长文，仍然很难。许多成品像电梯里的背景音乐，听着顺耳，过后却记不住。</p>
 <p>好文章通常要经过反复琢磨。Felix 把 Claude 放进这个过程里，让它陪自己理清想法、比较结构、找出读者会卡住的地方。下面是他给出的五条建议。</p>]]></description>
 </item></channel>
