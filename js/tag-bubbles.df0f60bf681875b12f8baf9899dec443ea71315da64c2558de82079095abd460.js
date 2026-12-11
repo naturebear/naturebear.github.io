@@ -74,13 +74,14 @@
     };
 
     let lastWidth = 0;
+    let lastHeight = 0;
 
     const render = () => {
       const width = Math.max(260, Math.round(chart.clientWidth));
-      if (Math.abs(width - lastWidth) < 2 && svg.childElementCount) return;
+      const height = Math.max(360, Math.round(chart.clientHeight));
+      if (Math.abs(width - lastWidth) < 2 && Math.abs(height - lastHeight) < 2 && svg.childElementCount) return;
       lastWidth = width;
-
-      const height = Math.round(Math.max(360, Math.min(620, width * 0.62)));
+      lastHeight = height;
       const root = window.d3.hierarchy({ children: data })
         .sum((item) => item.count)
         .sort((a, b) => b.value - a.value || a.data.name.localeCompare(b.data.name));
