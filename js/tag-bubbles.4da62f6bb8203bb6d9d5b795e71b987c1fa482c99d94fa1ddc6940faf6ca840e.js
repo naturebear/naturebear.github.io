@@ -47,10 +47,12 @@
     chart.replaceChildren(svg, tooltip);
 
     const hideTooltip = () => {
+      tooltip.classList.remove('is-visible');
       tooltip.hidden = true;
     };
 
     const showTooltip = (event, anchor, item) => {
+      tooltip.classList.remove('is-visible');
       tooltip.textContent = `${item.name} · ${item.count} 篇文章`;
       tooltip.hidden = false;
 
@@ -71,8 +73,10 @@
       top = Math.max(8, Math.min(top, chart.clientHeight - tooltip.offsetHeight - 8));
       tooltip.style.left = `${left}px`;
       tooltip.style.top = `${top}px`;
+      tooltip.classList.add('is-visible');
     };
 
+    let entrancePlayed = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let lastWidth = 0;
     let lastHeight = 0;
 
@@ -82,6 +86,8 @@
       if (Math.abs(width - lastWidth) < 2 && Math.abs(height - lastHeight) < 2 && svg.childElementCount) return;
       lastWidth = width;
       lastHeight = height;
+      const animateEntrance = !entrancePlayed;
+      entrancePlayed = true;
       const root = window.d3.hierarchy({ children: data })
         .sum((item) => item.count)
         .sort((a, b) => b.value - a.value || a.data.name.localeCompare(b.data.name));
@@ -96,7 +102,14 @@
       svg.replaceChildren();
       hideTooltip();
 
-      root.leaves().forEach((node, index) => {
+      const leaves = root.leaves();
+      const entranceOrder = new Map(
+        leaves.slice()
+          .sort((a, b) => b.r - a.r)
+          .map((node, order) => [node, order])
+      );
+
+      leaves.forEach((node, index) => {
         const item = node.data;
         const radius = node.r;
         const anchor = svgElement('a', {
@@ -111,12 +124,22 @@
         title.textContent = `${item.name}：${item.count} 篇文章`;
         anchor.appendChild(title);
 
+        const motion = svgElement('g', { class: 'tag-bubble-motion' });
+        if (animateEntrance) {
+          motion.classList.add('tag-bubble-motion--enter');
+          motion.style.setProperty('--enter-delay', `${entranceOrder.get(node) * 30}ms`);
+          motion.addEventListener('animationend', () => {
+            motion.classList.remove('tag-bubble-motion--enter');
+          }, { once: true });
+        }
+        anchor.appendChild(motion);
+
         const circle = svgElement('circle', {
           r: radius,
           class: 'tag-bubble-circle',
           fill: palette[index % palette.length]
         });
-        anchor.appendChild(circle);
+        motion.appendChild(circle);
 
         let labelLines = [item.name];
         let nameSize = Math.min(17, radius * 0.32, (radius * 1.6) / weightedLength(item.name));
@@ -141,7 +164,7 @@
               'font-size': nameSize
             });
             nameText.textContent = line;
-            anchor.appendChild(nameText);
+            motion.appendChild(nameText);
           });
         }
 
@@ -154,7 +177,7 @@
             'font-size': countSize
           });
           countText.textContent = item.count;
-          anchor.appendChild(countText);
+          motion.appendChild(countText);
         }
 
         const show = (event) => showTooltip(event, anchor, item);
