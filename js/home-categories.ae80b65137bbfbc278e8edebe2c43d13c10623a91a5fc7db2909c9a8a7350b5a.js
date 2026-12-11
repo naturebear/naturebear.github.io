@@ -6,7 +6,7 @@
 
   if (!sidebar || !slot || !main || !firstPost) return;
 
-  const desktop = window.matchMedia('(min-width: 1001px)');
+  const desktop = window.matchMedia('(min-width: 1280px)');
   let frame = 0;
 
   const resetInlineLayout = () => {
