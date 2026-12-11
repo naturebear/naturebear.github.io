@@ -19,9 +19,9 @@
         <name>ziran</name>
     </author><guid>https://naturebear.github.io/ambition-agent-bottleneck/</guid>
     <description><![CDATA[<p>AI 能把代码写得更快之后，我们是否也该重新考虑：什么值得做，怎样组织工作，又凭什么相信结果？Addy Osmani 的《Your Ambition is your Agent’s Bottleneck.》把这些问题放在了一起。</p>
-<div class="article-block article-block--term">
+<aside class="article-block article-block--term">
 <p><strong>术语：</strong> 标题中的“野心”可以理解为目标的尺度。它提出了一个有挑衅意味的疑问：我们观察到的 AI 能力边界，有多少来自模型本身，又有多少来自我们从未尝试过的任务？</p>
-</div>]]></description>
+</aside>]]></description>
 </item><item>
     <title>Matt Pocock Skills 实战：从需求澄清到开发复盘</title>
     <link>https://naturebear.github.io/matt-pocock-skills/</link>

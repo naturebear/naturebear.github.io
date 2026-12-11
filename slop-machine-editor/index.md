@@ -35,7 +35,12 @@ Felix 习惯先列一份自己的提纲，再看 Claude 会怎么排。同样一
 
 **本站练习。** 下面是一段给团队负责人的虚构周会建议。拖动滑块，看看读者停在不同位置时，已经知道哪些要紧的事。
 
-{{< writing-lab kind="priority" />}}
+{{< writing-lab kind="priority" >}}
+<h3>读者中途离开，已经明白什么？</h3>
+<label data-range-label hidden>读到第 <output>2</output> 段停止<input type="range" min="1" max="5" value="2" step="1" aria-label="读者读到第几段停止"></label>
+<ol class="lab-priority"><li>建议把例行进度汇报移到会前，周会集中处理分歧与依赖。</li><li>成员先在共享文档更新进度，并标出需要共同决定的事项。</li><li>主持人据此安排议程，邀请有权决定或能提供关键信息的人。</li><li>紧急问题及时沟通，不必等到周会；需要讨论的内容仍留在会上。</li><li>先试行，再检查是否漏掉信息、是否推进了待决定的事项，之后决定是否保留。</li></ol>
+<p data-range-result role="status" hidden></p>
+{{< /writing-lab >}}
 
 ## 三、亲手写一份随时可以扔掉的初稿
 
@@ -57,7 +62,13 @@ Felix 借用斯蒂芬·金在《写作这回事》里的经验，第二稿可以
 
 **本站练习。** 下面沿用周会案例。点亮几处需要检查的表达，再展开修改稿。这里还补做了一项事实检查，把未经验证的效果保留为待验证的问题。
 
-{{< writing-lab kind="edit" />}}
+{{< writing-lab kind="edit" >}}
+<h3>这次改稿，到底改了什么？</h3>
+<div class="lab-controls" data-edit-controls hidden><button type="button" data-mark="preface" aria-pressed="false">空转开场</button><button type="button" data-mark="vague" aria-pressed="false">抽象表达</button><button type="button" data-mark="filler" aria-pressed="false">无依据的保证</button><button type="button" data-reset>重置标记</button></div>
+<p class="lab-draft"><span data-issue="preface">关于如何提升周会效率，下面谈一谈我的想法。</span>我们可以在会前把例行进度写进共享文档，<span data-issue="vague">推动团队高效协同</span>，<span data-issue="filler">这必将大幅缩短会议时间</span>。周会则讨论分歧和依赖。</p>
+<p data-edit-status role="status" hidden>点选类别，看看哪些地方需要处理。</p>
+<details><summary>查看改稿与修改理由</summary><p>建议把例行进度写进会前共享文档，周会集中讨论分歧和依赖。先试行，再检查是否漏掉信息、是否推进了待决定的事项；能否缩短会议时间，也要在试行中记录。</p><p>去掉开场预告；用具体的讨论任务代替抽象口号；把“必将”的保证改成待验证的问题。最后一句是提出的检查办法，不是已经取得的成果。</p></details>
+{{< /writing-lab >}}
 
 ## 五、试着玩一玩语言
 

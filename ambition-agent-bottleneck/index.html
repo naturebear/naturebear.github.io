@@ -185,9 +185,9 @@
   </ul>
 </nav></div>
             </div><div class="content" id="content"><p>AI 能把代码写得更快之后，我们是否也该重新考虑：什么值得做，怎样组织工作，又凭什么相信结果？Addy Osmani 的《Your Ambition is your Agent’s Bottleneck.》把这些问题放在了一起。</p>
-<div class="article-block article-block--term">
+<aside class="article-block article-block--term">
 <p><strong>术语：</strong> 标题中的“野心”可以理解为目标的尺度。它提出了一个有挑衅意味的疑问：我们观察到的 AI 能力边界，有多少来自模型本身，又有多少来自我们从未尝试过的任务？</p>
-</div>
+</aside>
 <p>本文采用<strong>摘要与评论</strong>的形式。标注“原文要点”的段落概括作者观点，其余为本文的理解与分析。原文于 <strong>2026 年 12 月 2 日</strong>发布于 <a href="https://x.com/addyosmani/status/2128026328871952420" target="_blank" rel="noopener noreferrer">X</a>；文字核对参考 <a href="https://www.techtwitter.com/articles/your-ambition-is-your-agent-s-bottleneck-2128026328871952420" target="_blank" rel="noopener noreferrer">Tech Twitter 转载</a>，图片顺序参考<a href="https://haowenji.com/articles/x-2128084730310742016" target="_blank" rel="noopener noreferrer">好文集图文版</a>，并与 <a href="https://www.flowlab.im/en/articles/ambition-agent-bottleneck" target="_blank" rel="noopener noreferrer">FlowLab 图文版</a>交叉核对。内嵌图片来自 <a href="https://xiaohu.ai/en/article/addy-ambition-bottleneck/" target="_blank" rel="noopener noreferrer">XiaoHu.AI 图文版</a>。</p>
 <p>作者现为 Anthropic 技术人员，参与 Claude Code，此前在 Google 任职超过 14 年，见其<a href="https://addyosmani.com/" target="_blank" rel="noopener noreferrer">个人介绍</a>。原帖阅读量未独立核实。</p>
 <p><span class="markdown-image"><img
@@ -202,9 +202,9 @@
   decoding="async"
 ><span class="image-caption">原文封面，图片来源：XiaoHu.AI 图文版。</span></span></p>
 <h2 id="1-从换工具到重新考虑工作方式" class="headerLink">
-    <a href="#1-%e4%bb%8e%e6%8d%a2%e5%b7%a5%e5%85%b7%e5%88%b0%e9%87%8d%e6%96%b0%e8%80%83%e8%99%91%e5%b7%a5%e4%bd%9c%e6%96%b9%e5%bc%8f" class="header-mark" aria-label="Header mark for '1. 从换工具到重新考虑工作方式'"></a>1. 从换工具到重新考虑工作方式</h2><div class="article-block article-block--source">
+    <a href="#1-%e4%bb%8e%e6%8d%a2%e5%b7%a5%e5%85%b7%e5%88%b0%e9%87%8d%e6%96%b0%e8%80%83%e8%99%91%e5%b7%a5%e4%bd%9c%e6%96%b9%e5%bc%8f" class="header-mark" aria-label="Header mark for '1. 从换工具到重新考虑工作方式'"></a>1. 从换工具到重新考虑工作方式</h2><aside class="article-block article-block--source">
 <p><strong>原文要点：</strong> 作者用工厂电气化作比喻：换了动力，若仍沿用旧布局，潜力便难以释放。<a href="https://www.techtwitter.com/articles/your-ambition-is-your-agent-s-bottleneck-2128026328871952420" target="_blank" rel="noopener noreferrer">原文转载</a></p>
-</div>
+</aside>
 <p>这个比喻把视线从单个工具移到整套工作安排。一个环节加速，最终交付是否也会加速，取决于它与前后环节的关系。等待、交接、审批、返工都占用时间，却未必出现在“写代码用了多久”的统计里。</p>
 <p>读到这里，需要保留一个区分：技术变化可以成为重新检查流程的理由，但不能单凭一个历史类比，就判定某项现有流程应该删除。评审可能已经流于形式，也可能正在承担关键的知识传递。判断时应看它实际产生了什么作用。</p>
 <p><strong>配图阅读：</strong><a href="/ambition-agent-bottleneck/pics/HYgcqgoaQAA0CLq.jpg" rel="">工厂示意图</a>适合与这一节对照；后面的<a href="/ambition-agent-bottleneck/pics/HYgeGXTbwAAgG4O.png" rel="">建筑施工图</a>也围绕工作组织展开。</p>
@@ -229,9 +229,9 @@
   decoding="async"
 ></p>
 <h2 id="2-任务太小会让我们误判能力吗" class="headerLink">
-    <a href="#2-%e4%bb%bb%e5%8a%a1%e5%a4%aa%e5%b0%8f%e4%bc%9a%e8%ae%a9%e6%88%91%e4%bb%ac%e8%af%af%e5%88%a4%e8%83%bd%e5%8a%9b%e5%90%97" class="header-mark" aria-label="Header mark for '2. 任务太小，会让我们误判能力吗？'"></a>2. 任务太小，会让我们误判能力吗？</h2><div class="article-block article-block--source">
+    <a href="#2-%e4%bb%bb%e5%8a%a1%e5%a4%aa%e5%b0%8f%e4%bc%9a%e8%ae%a9%e6%88%91%e4%bb%ac%e8%af%af%e5%88%a4%e8%83%bd%e5%8a%9b%e5%90%97" class="header-mark" aria-label="Header mark for '2. 任务太小，会让我们误判能力吗？'"></a>2. 任务太小，会让我们误判能力吗？</h2><aside class="article-block article-block--source">
 <p><strong>原文要点：</strong> 小任务上的经验，不能穷尽智能体的能力；人的判断和模型自身的估计，都值得通过尝试检验。<a href="https://www.techtwitter.com/articles/your-ambition-is-your-agent-s-bottleneck-2128026328871952420" target="_blank" rel="noopener noreferrer">原文转载</a></p>
-</div>
+</aside>
 <p>这里可以从“观察样本”的角度理解。我们总让一个系统处理同一类任务，就只能积累它在这一类任务上的证据。将局部经验推广成全面判断，容易漏掉其他可能性。</p>
 <p>但反过来，一次完成了复杂任务，也不足以证明它在相似任务上始终可靠。需要继续问：这次成功依赖哪些输入？遇到不同的数据还能成立吗？中途是否有人工纠正？如果忽略这些条件，乐观和悲观都可能来自不完整的观察。</p>
 <p>因此，我更愿意把标题读成一个自我检查的问题，而不是对用户能力的指责。没有把任务交出去，可能源于想象不足，也可能源于尚未解决的数据访问、责任归属或保密要求。识别原因，比笼统要求“更大胆”更有意义。</p>
@@ -247,9 +247,9 @@
   decoding="async"
 ></p>
 <h2 id="3-怎样读懂-2x5x10x100x" class="headerLink">
-    <a href="#3-%e6%80%8e%e6%a0%b7%e8%af%bb%e6%87%82-2x5x10x100x" class="header-mark" aria-label="Header mark for '3. 怎样读懂 2x、5x、10x、100x'"></a>3. 怎样读懂 2x、5x、10x、100x</h2><div class="article-block article-block--source">
+    <a href="#3-%e6%80%8e%e6%a0%b7%e8%af%bb%e6%87%82-2x5x10x100x" class="header-mark" aria-label="Header mark for '3. 怎样读懂 2x、5x、10x、100x'"></a>3. 怎样读懂 2x、5x、10x、100x</h2><aside class="article-block article-block--source">
 <p><strong>原文要点：</strong> 倍数阶梯提示读者重新考虑工具、流程、验证与决策；它是一组探索问题，不是统一的效率保证。<a href="https://www.techtwitter.com/articles/your-ambition-is-your-agent-s-bottleneck-2128026328871952420" target="_blank" rel="noopener noreferrer">原文转载</a></p>
-</div>
+</aside>
 <p>读者容易被倍数吸引，却忽略比较对象。完成相同任务花费的时间、同期完成的任务数量、最终带来的产品收益，是三个不同指标。它们之间没有可以直接套用的换算关系。</p>
 <p>还要问，分母是否一致。若一次比较包含人工审查和返工，另一次只计算模型生成时间，那么数字即使准确，也不能支持同一个结论。阅读此类文章时，将“启发性的思考框架”和“经过测量的效果”分开，会更容易把握论证的力度。</p>
 <p>我理解这组数字的方式是：用它们打开讨论，再用自己的约束和证据判断适用范围。既不必因为数字夸张而放弃整个问题，也不应把它们直接变成团队考核目标。</p>
@@ -265,9 +265,9 @@
   decoding="async"
 ></p>
 <h2 id="4-文章真正强调的是经过验证的产出" class="headerLink">
-    <a href="#4-%e6%96%87%e7%ab%a0%e7%9c%9f%e6%ad%a3%e5%bc%ba%e8%b0%83%e7%9a%84%e6%98%af%e7%bb%8f%e8%bf%87%e9%aa%8c%e8%af%81%e7%9a%84%e4%ba%a7%e5%87%ba" class="header-mark" aria-label="Header mark for '4. 文章真正强调的是经过验证的产出'"></a>4. 文章真正强调的是经过验证的产出</h2><div class="article-block article-block--source">
+    <a href="#4-%e6%96%87%e7%ab%a0%e7%9c%9f%e6%ad%a3%e5%bc%ba%e8%b0%83%e7%9a%84%e6%98%af%e7%bb%8f%e8%bf%87%e9%aa%8c%e8%af%81%e7%9a%84%e4%ba%a7%e5%87%ba" class="header-mark" aria-label="Header mark for '4. 文章真正强调的是经过验证的产出'"></a>4. 文章真正强调的是经过验证的产出</h2><aside class="article-block article-block--source">
 <p><strong>原文要点：</strong> 产出增加之后，必须跟上对正确性、交付价值和无效尝试的判断。原文还讨论了待办处理、方案实验、未知需求和新产品探索。<a href="https://www.techtwitter.com/articles/your-ambition-is-your-agent-s-bottleneck-2128026328871952420" target="_blank" rel="noopener noreferrer">原文转载</a></p>
-</div>
+</aside>
 <p>这几个问题最好分别理解。正确性关注结果有没有满足要求；交付价值关注要求本身是否值得满足。一个功能可以完全符合规格，却没有帮助用户。两者需要的证据也不同：前者可能通过可重复的检查得到，后者通常还需要观察实际使用。</p>
 <p>“验证”也不是一个永远完成的状态。我们可以确认某个版本在指定条件下通过了检查，却很难保证它对未来所有情况都成立。因此，一份有用的验证结论，应包含适用条件、已覆盖范围与尚存的不确定性。</p>
 <p>从这个角度看，AI 带来的一个管理难题是：结果可能先于理解出现。团队已经拿到能运行的东西，却还没弄清它为什么这样设计、遇到异常如何处理、谁来负责后续改动。此时，展示完成度很容易掩盖理解上的缺口。</p>
@@ -331,9 +331,9 @@
 <h2 id="6-带着哪些问题读完这篇文章" class="headerLink">
     <a href="#6-%e5%b8%a6%e7%9d%80%e5%93%aa%e4%ba%9b%e9%97%ae%e9%a2%98%e8%af%bb%e5%ae%8c%e8%bf%99%e7%af%87%e6%96%87%e7%ab%a0" class="header-mark" aria-label="Header mark for '6. 带着哪些问题读完这篇文章'"></a>6. 带着哪些问题读完这篇文章</h2><p>这篇文章的价值，在于让人检查自己已经习惯的前提。它的强烈语气也需要放回作者的工作背景中理解。AI 实验室成员的工具、经验与支持条件，未必与每一个读者相同。</p>
 <p>阅读之后，可以保留三个问题：我们判断能力时掌握了多少证据？讨论效率时具体在测量什么？一项结果被称为“完成”时，谁知道它的适用条件，又由谁承担后续责任？</p>
-<blockquote class="article-block article-block--conclusion">
+<aside class="article-block article-block--conclusion">
 <p><strong>结论：</strong> 这些问题没有一个通用倍数作为答案。它们能帮助我们在接受文章启发的同时，保持自己的判断。</p>
-</blockquote>
+</aside>
 <p><img
   src="/ambition-agent-bottleneck/pics/HYgfJm-awAAWY1W.jpg"
   srcset="/ambition-agent-bottleneck/pics/HYgfJm-awAAWY1W_hu7f0d9b17e201690564edeb1180578ac2_29940_800x0_resize_q75_h2_box.webp 800w, /ambition-agent-bottleneck/pics/HYgfJm-awAAWY1W_hu7f0d9b17e201690564edeb1180578ac2_29940_0x0_q75_h2_.webp 1199w"
@@ -384,7 +384,7 @@
 <div id="comments" class="print:!tw-hidden tw-pt-32 tw-pb-8"></div></article></div>
         </main><footer class="footer">
         <div class="footer-container"><div class="footer-line"><svg class="icon"
-    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M256 8C119.033 8 8 119.033 8 256s111.033 248 248 248 248-111.033 248-248S392.967 8 256 8zm0 448c-110.532 0-200-89.451-200-200 0-110.531 89.451-200 200-200 110.532 0 200 89.451 200 200 0 110.532-89.451 200-200 200zm107.351-101.064c-9.614 9.712-45.53 41.396-104.065 41.396-82.43 0-140.484-61.425-140.484-141.567 0-79.152 60.275-139.401 139.762-139.401 55.531 0 88.738 26.62 97.593 34.779a11.965 11.965 0 0 1 1.936 15.322l-18.155 28.113c-3.841 5.95-11.966 7.282-17.499 2.921-8.595-6.776-31.814-22.538-61.708-22.538-48.303 0-77.916 35.33-77.916 80.082 0 41.589 26.888 83.692 78.277 83.692 32.657 0 56.843-19.039 65.726-27.225 5.27-4.857 13.596-4.039 17.82 1.738l19.865 27.17a11.947 11.947 0 0 1-1.152 15.518z"/></svg>2024 - 2026<span class="author">&nbsp;<a href="/" target="_blank" rel="noopener noreferrer">ziran</a></span>&nbsp;|&nbsp;<span class="license"><a rel="license external nofollow noopener noreffer" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank">CC BY-NC 4.0</a></span></div>
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M256 8C119.033 8 8 119.033 8 256s111.033 248 248 248 248-111.033 248-248S392.967 8 256 8zm0 448c-110.532 0-200-89.451-200-200 0-110.531 89.451-200 200-200 110.532 0 200 89.451 200 200 0 110.532-89.451 200-200 200zm107.351-101.064c-9.614 9.712-45.53 41.396-104.065 41.396-82.43 0-140.484-61.425-140.484-141.567 0-79.152 60.275-139.401 139.762-139.401 55.531 0 88.738 26.62 97.593 34.779a11.965 11.965 0 0 1 1.936 15.322l-18.155 28.113c-3.841 5.95-11.966 7.282-17.499 2.921-8.595-6.776-31.814-22.538-61.708-22.538-48.303 0-77.916 35.33-77.916 80.082 0 41.589 26.888 83.692 78.277 83.692 32.657 0 56.843-19.039 65.726-27.225 5.27-4.857 13.596-4.039 17.82 1.738l19.865 27.17a11.947 11.947 0 0 1-1.152 15.518z"/></svg>2024 - 2026<span class="author">&nbsp;<a href="/" target="_blank" rel="noopener noreferrer">ziran</a></span>&nbsp;|&nbsp;<span class="license"><a rel="license external nofollow noopener noreferrer" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank">CC BY-NC 4.0</a></span></div>
             <div class="footer-line"></div>
             <div class="footer-line">
             </div>
