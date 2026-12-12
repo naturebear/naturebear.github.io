@@ -30,7 +30,11 @@
 <meta name="theme-color" content="#f8f8f8"><meta name="msapplication-TileColor" content="#da532c"><link rel="icon" href="/imgs/stars/solar-system.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5">
 
 <link rel="canonical" href="https://naturebear.github.io/slop-machine-editor/" /><link rel="prev" href="https://naturebear.github.io/impeccable-guide/" />
-<link rel="stylesheet" href="/css/main.min.css"><link rel="stylesheet" href="/css/style.min.0798531f6f32f089506ffd6a1e7e211304ae5eccd797033a85e84f0aee7e9cd3.css" integrity="sha256-B5hTH28y8IlQb/1qHn4hEwSuXszXlwM6hehPCu5&#43;nNM="><script type="application/ld+json">{"@context": "https://schema.org","@type": "BlogPosting",
+<link rel="stylesheet" href="/css/main.min.css"><link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="preconnect" href="https://sf3-scmcdn-cn.feishucdn.com" crossorigin>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Newsreader:wght@400&display=swap">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400&display=swap">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=JetBrains+Mono:wght@400&display=swap"><link rel="stylesheet" href="/css/style.min.0fd985caef18cdf67cdf7721c8b5be76f83b6ba8b3e6795fa122f37a43599ba0.css" integrity="sha256-D9mFyu8YzfZ833chyLW&#43;dvg7a6iz5nlfoSLzekNZm6A="><script type="application/ld+json">{"@context": "https://schema.org","@type": "BlogPosting",
         "headline": "AI 写起文章像电梯音乐，却是个好编辑",
         "inLanguage": "zh-CN",
         "mainEntityOfPage": {
@@ -86,7 +90,7 @@
     <div id="mask"></div><div class="wrapper"><header class="desktop print:!tw-hidden" id="header-desktop">
     <div class="header-wrapper">
         <div class="header-title">
-            <a href="/" title="natural site">NaturalSite</a>
+            <a href="/" title="natural site"><img class="logo"  src="/imgs/stars/saturn.png"    height="36" width="36">NaturalSite</a>
         </div>
         <div class="menu">
             <div class="menu-inner"><a class="menu-item"
@@ -119,7 +123,7 @@
     <div class="header-container">
         <div class="header-wrapper">
             <div class="header-title">
-                <a href="/" title="natural site">NaturalSite</a>
+                <a href="/" title="natural site"><img class="logo"  src="/imgs/stars/saturn.png"     >NaturalSite</a>
             </div>
             <div class="menu-toggle" id="menu-toggle-mobile">
                 <span></span><span></span><span></span>
@@ -196,13 +200,13 @@
     <li><a href="#为什么模型写作这么难">为什么模型写作这么难？</a></li>
   </ul>
 </nav></div>
-            </div><div class="content" id="content"><p>Felix Rieseberg 过去学德国文学，如今在 Anthropic 做 Claude。他见过模型在许多曾被认为很难攻克的领域取得进展，对 AI 写作的未来并不悲观。但眼下，让模型一口气写出一篇他愿意读完的长文，仍然很难。许多成品像电梯里的背景音乐，听着顺耳，过后却记不住。</p>
+            </div><div class="content" id="content"><p class="standfirst">Felix Rieseberg 谈怎样用 AI 给自己的文章当编辑。先想清楚，再列提纲、写初稿、请模型挑毛病，最后试试不同的表达。</p><p>Felix Rieseberg 过去学德国文学，如今在 Anthropic 做 Claude。他见过模型在许多曾被认为很难攻克的领域取得进展，对 AI 写作的未来并不悲观。但眼下，让模型一口气写出一篇他愿意读完的长文，仍然很难。许多成品像电梯里的背景音乐，听着顺耳，过后却记不住。</p>
 <p>好文章通常要经过反复琢磨。Felix 把 Claude 放进这个过程里，让它陪自己理清想法、比较结构、找出读者会卡住的地方。下面是他给出的五条建议。</p>
 <p>本文按 Felix Rieseberg 的 <a href="https://felixrieseberg.com/the-slop-machine-is-a-great-editor/" target="_blank" rel="noopener noreferrer">英文原文</a> 顺序编译。文中的提示词和互动练习由本站整理，周会案例为虚构。互动呈现参考 <a href="https://www.flowlab.im/articles/slop-machine-editor" target="_blank" rel="noopener noreferrer">FlowLab 的中文编译</a>。</p>
 <h2 id="一先弄清楚自己有什么话要说" class="headerLink">
     <a href="#%e4%b8%80%e5%85%88%e5%bc%84%e6%b8%85%e6%a5%9a%e8%87%aa%e5%b7%b1%e6%9c%89%e4%bb%80%e4%b9%88%e8%af%9d%e8%a6%81%e8%af%b4" class="header-mark" aria-label="Header mark for '一、先弄清楚自己有什么话要说'"></a>一、先弄清楚自己有什么话要说</h2><p>Felix 帮工程师准备文档时，常把对方的意思复述一遍，再提出他们可能忽略的角度，追问薄弱的论点。写给朋友的信和工作上的产品需求文档都可以从同一组问题开始。你想说什么？谁会读？读完之后，希望他们改变想法、采取行动，还是只需要知道这件事？</p>
 <p>他也这样和 Claude 聊。想法还乱的时候，可以先把想到的事口述下来，让模型复述和追问。听见对方怎样理解你的意思，有时比在原地打磨第一句更能帮你找到文章的主题。</p>
-<link rel="stylesheet" href="/css/writing-lab.min.631d0a43af22e42ba58d0f6fc74f329f5d50d901f29d0d15a8a27aa63910d474.css">
+<link rel="stylesheet" href="/css/writing-lab.min.612813c3b64e1ede30a0de8f2ecb46751bb82cca00792e67c3ba17bec56c337a.css">
   <script src="/js/writing-lab.min.58c2d71dc42db8c4d175e1df9ff897d35fb6153d5c3ba05498cbe7ed4b4b04ee.js" defer></script><section class="writing-lab" data-lab="prompt" aria-label="提示词">
 <h3>提示词 · 请 AI 先听，再提问</h3>
 <pre class="lab-prompt" data-copy-text>我准备写一篇关于【主题】的文章。下面是我还没理顺的想法：【随手写下或口述】。
@@ -320,6 +324,9 @@
     
   ></script><script
     src="/lib/sharer/sharer.min.js"
+    
+  ></script><script
+    src="/js/reading-progress.js"
     
   ></script><script
     src="/js/theme.min.js"

@@ -3,12 +3,6 @@
   if (!containers.length || !window.d3?.hierarchy || !window.d3?.pack) return;
 
   const svgNamespace = 'http://www.w3.org/2000/svg';
-  const palette = [
-    '#3867d6', '#20a58a', '#d98516', '#b456c8',
-    '#2988c8', '#d85668', '#6676c9', '#59923c',
-    '#b76533', '#8a62b8', '#168f9d', '#c04f87',
-    '#7162a8', '#a37916', '#3979a8', '#a64f42'
-  ];
 
   const svgElement = (name, attributes = {}) => {
     const element = document.createElementNS(svgNamespace, name);
@@ -17,9 +11,23 @@
   };
 
   const weightedLength = (value) => Array.from(value).reduce(
-    (length, character) => length + (character.codePointAt(0) > 255 ? 1 : 0.62),
+    (length, character) => length + (character.codePointAt(0) > 255 ? 1 : 0.52),
     0
   );
+
+  // 超出可用宽度时截断并加省略号（按中英文不同字宽计算）
+  const fitText = (value, maxUnits) => {
+    if (weightedLength(value) <= maxUnits) return value;
+    let units = 0;
+    let result = '';
+    for (const character of Array.from(value)) {
+      const width = character.codePointAt(0) > 255 ? 1 : 0.52;
+      if (units + width > maxUnits - 0.52) break;
+      units += width;
+      result += character;
+    }
+    return `${result}…`;
+  };
 
   containers.forEach((container) => {
     const chart = container.querySelector('.tag-bubble-chart');
@@ -117,6 +125,23 @@
       svg.replaceChildren();
       hideTooltip();
 
+      // 背景星点：固定伪随机，保证每次渲染位置一致
+      const starGroup = svgElement('g', { class: 'tag-bubble-stars', 'aria-hidden': 'true' });
+      let seed = 7;
+      const random = () => {
+        seed = (seed * 9301 + 49297) % 233280;
+        return seed / 233280;
+      };
+      for (let starIndex = 0; starIndex < 90; starIndex += 1) {
+        starGroup.appendChild(svgElement('circle', {
+          cx: (random() * width).toFixed(1),
+          cy: (random() * height).toFixed(1),
+          r: (0.6 + random() * 1.3).toFixed(1),
+          opacity: (0.18 + random() * 0.4).toFixed(2)
+        }));
+      }
+      svg.appendChild(starGroup);
+
       const leaves = root.leaves();
 
       leaves.forEach((node, index) => {
@@ -124,7 +149,7 @@
         const radius = node.r;
         const anchor = svgElement('a', {
           href: item.url,
-          class: 'tag-bubble-link',
+          class: `tag-bubble-link ${item.count > 1 ? 'tag-bubble-link--big' : 'tag-bubble-link--small'}`,
           transform: `translate(${node.x}, ${node.y})`,
           tabindex: '0',
           'aria-label': `${item.name}，${item.count} 篇文章`
@@ -156,49 +181,51 @@
 
         const circle = svgElement('circle', {
           r: radius,
-          class: 'tag-bubble-circle',
-          fill: palette[index % palette.length]
+          class: `tag-bubble-circle ${item.count > 1 ? 'tag-bubble-circle--big' : 'tag-bubble-circle--small'}`
         });
         motion.appendChild(circle);
 
+        // 文字：名称 + 篇数整体垂直居中；窄屏时设最小字号并截断，保证可读
+        const compact = width < 520;
+        const sizeCap = item.count > 1 ? 22 : 15;
+        const textWidth = radius * 1.8;
         let labelLines = [item.name];
-        let nameSize = Math.min(17, radius * 0.32, (radius * 1.6) / weightedLength(item.name));
+        let nameSize = Math.min(sizeCap, radius * 0.34, textWidth / weightedLength(item.name));
         const words = item.name.trim().split(/\s+/);
         if (nameSize < 7 && words.length > 1) {
           labelLines = words;
           const longestLine = Math.max(...words.map(weightedLength));
-          nameSize = Math.min(17, radius * 0.32, (radius * 1.6) / longestLine);
+          nameSize = Math.min(sizeCap, radius * 0.34, textWidth / longestLine);
+        }
+        const minNameSize = compact ? 9 : 8;
+        if (nameSize < minNameSize) {
+          nameSize = Math.min(minNameSize, radius * 0.4);
+          labelLines = labelLines.map((line) => fitText(line, textWidth / nameSize));
         }
         const showName = radius >= 18 && nameSize >= 6.5;
         const countSize = Math.max(9, Math.min(15, radius * 0.28));
-
+        const lines = [];
         if (showName) {
-          labelLines.forEach((line, lineIndex) => {
-            const baseline = labelLines.length === 1
-              ? (radius >= 25 ? -2 : 3)
-              : (lineIndex * 1.1 - 0.55) * nameSize;
-            const nameText = svgElement('text', {
-              class: 'tag-bubble-name',
-              'text-anchor': 'middle',
-              y: baseline,
-              'font-size': nameSize
-            });
-            nameText.textContent = line;
-            motion.appendChild(nameText);
-          });
+          labelLines.forEach((line) => lines.push({ text: line, size: nameSize, className: 'tag-bubble-name' }));
         }
-
         if (radius >= 13) {
-          const lastNameBaseline = labelLines.length === 1 ? -2 : 0.55 * nameSize;
-          const countText = svgElement('text', {
-            class: 'tag-bubble-count',
-            'text-anchor': 'middle',
-            y: showName && radius >= 25 ? lastNameBaseline + countSize + 3 : 4,
-            'font-size': countSize
-          });
-          countText.textContent = item.count;
-          motion.appendChild(countText);
+          lines.push({ text: String(item.count), size: countSize, className: 'tag-bubble-count' });
         }
+        const lineHeight = (line) => line.size * 1.15;
+        const totalHeight = lines.reduce((sum, line) => sum + lineHeight(line), 0);
+        let cursor = -totalHeight / 2;
+        lines.forEach((line) => {
+          const baseline = cursor + lineHeight(line) * 0.8;
+          cursor += lineHeight(line);
+          const text = svgElement('text', {
+            class: line.className,
+            'text-anchor': 'middle',
+            y: baseline.toFixed(1),
+            'font-size': line.size.toFixed(1)
+          });
+          text.textContent = line.text;
+          motion.appendChild(text);
+        });
 
         const holdWithMouse = (event) => {
           hoveredBubble = bubble;
