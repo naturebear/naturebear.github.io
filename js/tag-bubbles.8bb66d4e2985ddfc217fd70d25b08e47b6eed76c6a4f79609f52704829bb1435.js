@@ -166,9 +166,8 @@
         };
         bubbles.push(bubble);
 
-        const title = svgElement('title');
-        title.textContent = `${item.name}：${item.count} 篇文章`;
-        anchor.appendChild(title);
+        // 不加 SVG <title>：浏览器原生提示会和自定义 tooltip 叠成两个弹窗，
+        // 无障碍信息由上面的 aria-label 提供
 
         const motion = svgElement('g', { class: 'tag-bubble-motion' });
         if (animateEntrance) {
