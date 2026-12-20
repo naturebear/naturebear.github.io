@@ -6,10 +6,10 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="robots" content="noodp" /><title>强化学习：蒙特卡洛方法 - natural site</title><meta name="Description" content="蒙特卡洛方法用随机采样和样本平均来估计难以直接计算的量。本文整理它的核心思想、基本步骤、随机撒点估计 π 的示例，以及在强化学习中的预测与控制，附优点、局限和自测题。"><meta property="og:url" content="https://naturebear.github.io/rl-monte-carlo/">
+    <meta name="robots" content="noodp" /><title>强化学习：蒙特卡洛方法 - natural site</title><meta name="Description" content="蒙特卡洛方法用随机采样和样本平均来估计难以直接计算的量。本文整理它的核心思想、基本步骤，随机撒点估计 π 与随机梯度下降中的交互示例，以及在强化学习中的预测与控制，并总结优点与局限。"><meta property="og:url" content="https://naturebear.github.io/rl-monte-carlo/">
   <meta property="og:site_name" content="natural site">
   <meta property="og:title" content="强化学习：蒙特卡洛方法">
-  <meta property="og:description" content="蒙特卡洛方法用随机采样和样本平均来估计难以直接计算的量。本文整理它的核心思想、基本步骤、随机撒点估计 π 的示例，以及在强化学习中的预测与控制，附优点、局限和自测题。">
+  <meta property="og:description" content="蒙特卡洛方法用随机采样和样本平均来估计难以直接计算的量。本文整理它的核心思想、基本步骤，随机撒点估计 π 与随机梯度下降中的交互示例，以及在强化学习中的预测与控制，并总结优点与局限。">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:type" content="article">
     <meta property="article:section" content="posts">
@@ -23,7 +23,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://naturebear.github.io/imgs/default-social-card.png">
   <meta name="twitter:title" content="强化学习：蒙特卡洛方法">
-  <meta name="twitter:description" content="蒙特卡洛方法用随机采样和样本平均来估计难以直接计算的量。本文整理它的核心思想、基本步骤、随机撒点估计 π 的示例，以及在强化学习中的预测与控制，附优点、局限和自测题。">
+  <meta name="twitter:description" content="蒙特卡洛方法用随机采样和样本平均来估计难以直接计算的量。本文整理它的核心思想、基本步骤，随机撒点估计 π 与随机梯度下降中的交互示例，以及在强化学习中的预测与控制，并总结优点与局限。">
 <meta name="application-name" content="natural site">
 <meta name="apple-mobile-web-app-title" content="natural site">
 
@@ -40,14 +40,14 @@
         "mainEntityOfPage": {
             "@type": "WebPage",
             "@id": "https://naturebear.github.io/rl-monte-carlo/"
-        },"image": ["https://naturebear.github.io/imgs/default-social-card.png"],"genre": "posts","keywords":["强化学习","蒙特卡洛方法","AI"],"wordcount":  1990 ,
+        },"image": ["https://naturebear.github.io/imgs/default-social-card.png"],"genre": "posts","keywords":["强化学习","蒙特卡洛方法","AI"],"wordcount":  2840 ,
         "url": "https://naturebear.github.io/rl-monte-carlo/","datePublished": "2026-12-20T20:20:00+08:00","dateModified": "2026-12-20T20:20:00+08:00","publisher": {
             "@type": "Organization",
             "name": "ziran","logo": "https://naturebear.github.io/imgs/stars/solar-system.png"},"author": {
                 "@type": "Person",
                 "name": "ziran",
                 "url": "https://naturebear.github.io/"
-            },"description": "蒙特卡洛方法用随机采样和样本平均来估计难以直接计算的量。本文整理它的核心思想、基本步骤、随机撒点估计 π 的示例，以及在强化学习中的预测与控制，附优点、局限和自测题。"
+            },"description": "蒙特卡洛方法用随机采样和样本平均来估计难以直接计算的量。本文整理它的核心思想、基本步骤，随机撒点估计 π 与随机梯度下降中的交互示例，以及在强化学习中的预测与控制，并总结优点与局限。"
     }</script></head>
 
 
@@ -169,6 +169,7 @@
     <li><a href="#核心思想">核心思想</a></li>
     <li><a href="#基本步骤">基本步骤</a></li>
     <li><a href="#经典示例用随机撒点估计-π">经典示例：用随机撒点估计 π</a></li>
+    <li><a href="#延伸示例在随机梯度下降中的应用">延伸示例：在随机梯度下降中的应用</a></li>
     <li><a href="#在强化学习中的应用">在强化学习中的应用</a>
       <ul>
         <li><a href="#蒙特卡洛预测">蒙特卡洛预测</a></li>
@@ -177,7 +178,6 @@
     </li>
     <li><a href="#优点与局限">优点与局限</a></li>
     <li><a href="#小结">小结</a></li>
-    <li><a href="#自测与参考答案">自测与参考答案</a></li>
   </ul>
 </nav></div>
     </div><script>document.getElementsByTagName("main")[0].setAttribute("autoTOC", "true")</script><article class="page single print:!tw-w-full print:!tw-max-w-none print:!tw-m-0 print:!tw-p-0"><h1 class="single-title">强化学习：蒙特卡洛方法</h1><div class="post-meta">
@@ -188,8 +188,8 @@
             <div class="post-meta-line"><svg class="icon"
     xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M148 288h-40c-6.6 0-12-5.4-12-12v-40c0-6.6 5.4-12 12-12h40c6.6 0 12 5.4 12 12v40c0 6.6-5.4 12-12 12zm108-12v-40c0-6.6-5.4-12-12-12h-40c-6.6 0-12 5.4-12 12v40c0 6.6 5.4 12 12 12h40c6.6 0 12-5.4 12-12zm96 0v-40c0-6.6-5.4-12-12-12h-40c-6.6 0-12 5.4-12 12v40c0 6.6 5.4 12 12 12h40c6.6 0 12-5.4 12-12zm-96 96v-40c0-6.6-5.4-12-12-12h-40c-6.6 0-12 5.4-12 12v40c0 6.6 5.4 12 12 12h40c6.6 0 12-5.4 12-12zm-96 0v-40c0-6.6-5.4-12-12-12h-40c-6.6 0-12 5.4-12 12v40c0 6.6 5.4 12 12 12h40c6.6 0 12-5.4 12-12zm192 0v-40c0-6.6-5.4-12-12-12h-40c-6.6 0-12 5.4-12 12v40c0 6.6 5.4 12 12 12h40c6.6 0 12-5.4 12-12zm96-260v352c0 26.5-21.5 48-48 48H48c-26.5 0-48-21.5-48-48V112c0-26.5 21.5-48 48-48h48V12c0-6.6 5.4-12 12-12h40c6.6 0 12 5.4 12 12v52h128V12c0-6.6 5.4-12 12-12h40c6.6 0 12 5.4 12 12v52h48c26.5 0 48 21.5 48 48zm-48 346V160H48v298c0 3.3 2.7 6 6 6h340c3.3 0 6-2.7 6-6z"/></svg>&nbsp;<time datetime="2026-12-20">2026-12-20</time>&nbsp;<svg class="icon"
     xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M402.3 344.9l32-32c5-5 13.7-1.5 13.7 5.7V464c0 26.5-21.5 48-48 48H48c-26.5 0-48-21.5-48-48V112c0-26.5 21.5-48 48-48h273.5c7.1 0 10.7 8.6 5.7 13.7l-32 32c-1.5 1.5-3.5 2.3-5.7 2.3H48v352h352V350.5c0-2.1.8-4.1 2.3-5.6zm156.6-201.8L296.3 405.7l-90.4 10c-26.2 2.9-48.5-19.2-45.6-45.6l10-90.4L432.9 17.1c22.9-22.9 59.9-22.9 82.7 0l43.2 43.2c22.9 22.9 22.9 60 .1 82.8zM460.1 174L402 115.9 216.2 301.8l-7.3 65.3 65.3-7.3L460.1 174zm64.8-79.7l-43.2-43.2c-4.1-4.1-10.8-4.1-14.8 0L436 82l58.1 58.1 30.9-30.9c4-4.2 4-10.8-.1-14.9z"/></svg>&nbsp;<time datetime="2026-12-20">2026-12-20</time>&nbsp;<svg class="icon"
-    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M497.9 142.1l-46.1 46.1c-4.7 4.7-12.3 4.7-17 0l-111-111c-4.7-4.7-4.7-12.3 0-17l46.1-46.1c18.7-18.7 49.1-18.7 67.9 0l60.1 60.1c18.8 18.7 18.8 49.1 0 67.9zM284.2 99.8L21.6 362.4.4 483.9c-2.9 16.4 11.4 30.6 27.8 27.8l121.5-21.3 262.6-262.6c4.7-4.7 4.7-12.3 0-17l-111-111c-4.8-4.7-12.4-4.7-17.1 0zM124.1 339.9c-5.5-5.5-5.5-14.3 0-19.8l154-154c5.5-5.5 14.3-5.5 19.8 0s5.5 14.3 0 19.8l-154 154c-5.5 5.5-14.3 5.5-19.8 0zM88 424h48v36.3l-64.5 11.3-31.1-31.1L51.7 376H88v48z"/></svg>&nbsp;约 1990 字&nbsp;<svg class="icon"
-    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M256 8C119 8 8 119 8 256s111 248 248 248 248-111 248-248S393 8 256 8zm0 448c-110.5 0-200-89.5-200-200S145.5 56 256 56s200 89.5 200 200-89.5 200-200 200zm61.8-104.4l-84.9-61.7c-3.1-2.3-4.9-5.9-4.9-9.7V116c0-6.6 5.4-12 12-12h32c6.6 0 12 5.4 12 12v141.7l66.8 48.6c5.4 3.9 6.5 11.4 2.6 16.8L334.6 349c-3.9 5.3-11.4 6.5-16.8 2.6z"/></svg>&nbsp;预计阅读 4 分钟&nbsp;</div>
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M497.9 142.1l-46.1 46.1c-4.7 4.7-12.3 4.7-17 0l-111-111c-4.7-4.7-4.7-12.3 0-17l46.1-46.1c18.7-18.7 49.1-18.7 67.9 0l60.1 60.1c18.8 18.7 18.8 49.1 0 67.9zM284.2 99.8L21.6 362.4.4 483.9c-2.9 16.4 11.4 30.6 27.8 27.8l121.5-21.3 262.6-262.6c4.7-4.7 4.7-12.3 0-17l-111-111c-4.8-4.7-12.4-4.7-17.1 0zM124.1 339.9c-5.5-5.5-5.5-14.3 0-19.8l154-154c5.5-5.5 14.3-5.5 19.8 0s5.5 14.3 0 19.8l-154 154c-5.5 5.5-14.3 5.5-19.8 0zM88 424h48v36.3l-64.5 11.3-31.1-31.1L51.7 376H88v48z"/></svg>&nbsp;约 2840 字&nbsp;<svg class="icon"
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M256 8C119 8 8 119 8 256s111 248 248 248 248-111 248-248S393 8 256 8zm0 448c-110.5 0-200-89.5-200-200S145.5 56 256 56s200 89.5 200 200-89.5 200-200 200zm61.8-104.4l-84.9-61.7c-3.1-2.3-4.9-5.9-4.9-9.7V116c0-6.6 5.4-12 12-12h32c6.6 0 12 5.4 12 12v141.7l66.8 48.6c5.4 3.9 6.5 11.4 2.6 16.8L334.6 349c-3.9 5.3-11.4 6.5-16.8 2.6z"/></svg>&nbsp;预计阅读 6 分钟&nbsp;</div>
         </div><div class="details toc print:!tw-block" id="toc-static"  kept="">
                 <div class="details-summary toc-title">
                     <span>目录</span>
@@ -201,6 +201,7 @@
     <li><a href="#核心思想">核心思想</a></li>
     <li><a href="#基本步骤">基本步骤</a></li>
     <li><a href="#经典示例用随机撒点估计-π">经典示例：用随机撒点估计 π</a></li>
+    <li><a href="#延伸示例在随机梯度下降中的应用">延伸示例：在随机梯度下降中的应用</a></li>
     <li><a href="#在强化学习中的应用">在强化学习中的应用</a>
       <ul>
         <li><a href="#蒙特卡洛预测">蒙特卡洛预测</a></li>
@@ -209,10 +210,9 @@
     </li>
     <li><a href="#优点与局限">优点与局限</a></li>
     <li><a href="#小结">小结</a></li>
-    <li><a href="#自测与参考答案">自测与参考答案</a></li>
   </ul>
 </nav></div>
-            </div><div class="content" id="content"><p class="standfirst">蒙特卡洛方法用随机采样和样本平均来估计难以直接计算的量。本文整理它的核心思想、基本步骤、随机撒点估计 π 的示例，以及在强化学习中的预测与控制，附优点、局限和自测题。</p><p>蒙特卡洛方法（Monte Carlo method）是一类借助随机采样和统计平均来估算数值的方法。它的名字来自摩纳哥的蒙特卡洛赌场，做法却与碰运气相反：把待求的量写成某个随机变量的期望，再用大量抽样的平均值去逼近它。本文整理这种方法的核心思想、基本步骤，以及它在强化学习中的预测与控制。</p>
+            </div><div class="content" id="content"><p class="standfirst">蒙特卡洛方法用随机采样和样本平均来估计难以直接计算的量。本文整理它的核心思想、基本步骤，随机撒点估计 π 与随机梯度下降中的交互示例，以及在强化学习中的预测与控制，并总结优点与局限。</p><p>蒙特卡洛方法（Monte Carlo method）是一类借助随机采样和统计平均来估算数值的方法。它的名字来自摩纳哥的蒙特卡洛赌场，做法却与碰运气相反：把待求的量写成某个随机变量的期望，再用大量抽样的平均值去逼近它。本文整理这种方法的核心思想、基本步骤，随机撒点估计 π 与随机梯度下降中的直观示例，以及它在强化学习中的预测与控制。</p>
 <h2 id="核心思想" class="headerLink">
     <a href="#%e6%a0%b8%e5%bf%83%e6%80%9d%e6%83%b3" class="header-mark" aria-label="Header mark for '核心思想'"></a>核心思想</h2><p>蒙特卡洛方法把待求的量写成某个随机变量的期望，再通过大量重复抽样，用样本均值近似这个期望。抽样次数越多，结果通常越接近真实值。掷骰子、轮盘赌都靠随机试验给出结果，“蒙特卡洛”这个名字正是来自摩纳哥的赌城。用一句话概括，就是“用看得见的样本，估计看不见的总体”。</p>
 <p>把待求的量 $\theta$ 写成某个随机变量的期望，是使用蒙特卡洛方法的第一步：</p>
@@ -235,6 +235,129 @@
 <p>$$\hat{\pi} = 4 \times \frac{m}{n}$$</p>
 </aside>
 <p>这个估计过程只需要能生成均匀随机点、能判断点是否落在目标区域内，不必计算定积分。样本量增大时，命中频率向概率 $\pi/4$ 靠拢，估计值随之接近真实的 $\pi$；要把误差缩小到原来的十分之一，样本量需要增加到大约 100 倍。</p>
+<p>点击方框内部可以手动撒一个点，也可以让演示自动撒点。每增加一个样本，估计值和下方的收敛曲线都会立即更新。</p>
+<link rel="stylesheet" href="/css/monte-carlo-lab.min.c5009f540f3a44a0d3b45bbc094de4fad3649b90f190755befb1509195853e03.css">
+  <script src="/js/monte-carlo-lab.min.2787a67e1042a66e599aaa4e359f38e19a7a988d39c164054da10198a47f9e83.js" defer></script><section class="mc-lab mc-pi" data-mc-lab="pi" aria-labelledby="mc-pi-title">
+  <header class="mc-lab__head">
+    <div class="mc-lab__eyebrow">交互演示</div>
+    <h3 id="mc-pi-title">亲手撒点，看 π 的估计如何收敛</h3>
+    <p>点击方框内部可以手动撒一个点；点击「开始撒点」让点自动落下。每个点等概率落在正方形内，落入四分之一圆时记入 <i>m</i>。</p>
+  </header>
+  <p class="mc-lab__loading" data-mc-loading>正在加载交互演示；若长时间未显示，请确认浏览器已启用 JavaScript。</p>
+  <noscript><p class="mc-lab__loading">此交互演示需要 JavaScript。上面的例题已经给出了完整的估计方法：总点数 n 与圆内点数 m 的比值再乘 4，就是 π 的估计。</p></noscript>
+  <div class="mc-lab__body" data-mc-body hidden>
+    <div class="mc-lab__stage mc-pi__stage">
+      <figure class="mc-lab__figure">
+        <div class="mc-lab__canvas-wrap">
+          <canvas class="mc-pi__plot" role="img" aria-label="单位正方形内随机撒点的动画：四分之一圆内的点标记为赭红色，圆外的点为灰色。"></canvas>
+        </div>
+        <figcaption class="mc-lab__hint">点在正方形内均匀分布；赭红色点落在半径为 1 的四分之一圆内。</figcaption>
+      </figure>
+      <div class="mc-pi__panel">
+        <div class="mc-pi__readout" aria-label="当前估计结果">
+          <div class="mc-stat mc-stat--hero">
+            <span class="mc-stat__label">π 的估计值 π̂</span>
+            <output class="mc-stat__value" data-pi-estimate>—</output>
+            <span class="mc-stat__formula">4 × m / n</span>
+          </div>
+          <div class="mc-stat"><span class="mc-stat__label">总点数 n</span><output class="mc-stat__value" data-pi-n>0</output></div>
+          <div class="mc-stat"><span class="mc-stat__label">圆内点数 m</span><output class="mc-stat__value" data-pi-m>0</output></div>
+          <div class="mc-stat"><span class="mc-stat__label">绝对误差</span><output class="mc-stat__value" data-pi-error>—</output></div>
+        </div>
+        <div class="mc-lab__controls">
+          <div class="mc-lab__buttons">
+            <button type="button" class="mc-btn mc-btn--primary" data-pi-toggle>开始撒点</button>
+            <button type="button" class="mc-btn" data-pi-add>撒 100 点</button>
+            <button type="button" class="mc-btn" data-pi-reset>重置</button>
+          </div>
+          <label class="mc-range">
+            <span>每批撒点数 <output data-pi-speed-out>10</output></span>
+            <input type="range" min="1" max="30" step="1" value="10" data-pi-speed aria-label="每批撒点数">
+          </label>
+        </div>
+        <p class="mc-lab__status" data-pi-status role="status" aria-live="polite"></p>
+      </div>
+    </div>
+    <div class="mc-pi__history">
+      <div class="mc-lab__subhead">
+        <span>估计值随样本量的变化</span>
+        <span class="mc-lab__muted">横轴为对数刻度；虚线是 π = 3.14159…</span>
+      </div>
+      <div class="mc-lab__canvas-wrap mc-lab__canvas-wrap--chart">
+        <canvas class="mc-pi__chart" role="img" aria-label="估计值随样本量变化的折线图，样本量使用对数刻度，参考线为真实圆周率。"></canvas>
+      </div>
+    </div>
+  </div>
+</section>
+<h2 id="延伸示例在随机梯度下降中的应用" class="headerLink">
+    <a href="#%e5%bb%b6%e4%bc%b8%e7%a4%ba%e4%be%8b%e5%9c%a8%e9%9a%8f%e6%9c%ba%e6%a2%af%e5%ba%a6%e4%b8%8b%e9%99%8d%e4%b8%ad%e7%9a%84%e5%ba%94%e7%94%a8" class="header-mark" aria-label="Header mark for '延伸示例：在随机梯度下降中的应用'"></a>延伸示例：在随机梯度下降中的应用</h2><p>蒙特卡洛方法不只用于估计积分和概率，也广泛用于机器学习中的梯度计算。训练模型时，我们关心的往往是数据分布上的期望损失：</p>
+<p>$$L(\theta) = \mathbb{E}_{x \sim p}\left[\ell(\theta; x)\right]$$</p>
+<p>因此目标函数的梯度也是一个期望：</p>
+<p>$$\nabla L(\theta) = \mathbb{E}_{x \sim p}\left[\nabla \ell(\theta; x)\right]$$</p>
+<p>如果数据分布未知，或者数据集很大、无法每步遍历全部样本，就可以随机抽取一小批样本 $x_1, \dots, x_B$，用它们的平均梯度作为真实梯度的蒙特卡洛估计：</p>
+<p>$$g_B(\theta) = \frac{1}{B}\sum_{i=1}^{B}\nabla \ell(\theta; x_i), \qquad \mathbb{E}\left[g_B(\theta)\right] = \nabla L(\theta)$$</p>
+<p>再用这个估计值更新参数，就是随机梯度下降（SGD）：</p>
+<p>$$\theta_{t+1} = \theta_t - \eta, g_B(\theta_t)$$</p>
+<p>其中 $\eta$ 是学习率。这里的“随机”来自小批量抽样：单批梯度带有噪声，但期望等于真实梯度；批量增大时，梯度方差按 $1/B$ 缩小，标准差按 $1/\sqrt{B}$ 缩小，而每步计算量线性增长。批量大小因此是在“更新方向更稳”和“单步更便宜”之间做折中。学习率合适时，SGD 会向最优点推进，并在最优点附近来回波动；学习率过大或批量太小时，噪声和震荡会更明显。</p>
+<p>下面的演示在一个简单的二维二次损失函数上，对比全梯度下降（虚线）与随机梯度下降（实线）。示例中每个样本的最优点在真实最优点附近随机抖动，因此单样本梯度有噪声，但平均梯度仍是真实梯度的无偏估计。拖动学习率或切换批量大小，观察噪声如何改变下降轨迹。</p>
+<section class="mc-lab mc-sgd" data-mc-lab="sgd" aria-labelledby="mc-sgd-title">
+  <header class="mc-lab__head">
+    <div class="mc-lab__eyebrow">交互演示</div>
+    <h3 id="mc-sgd-title">随机梯度：在噪声里走向最优点</h3>
+    <p>在一个二维二次损失函数上，比较全梯度下降（虚线）与随机梯度下降（实线）。切换批量 <i>B</i> 或调整学习率 <i>η</i>，看看轨迹怎样变化。</p>
+  </header>
+  <p class="mc-lab__loading" data-mc-loading>正在加载交互演示；若长时间未显示，请确认浏览器已启用 JavaScript。</p>
+  <noscript><p class="mc-lab__loading">此交互演示需要 JavaScript。核心做法是：每步随机抽取 B 个样本，用它们的平均梯度作为真实梯度的蒙特卡洛估计，再沿负梯度方向更新参数。</p></noscript>
+  <div class="mc-lab__body" data-mc-body hidden>
+    <div class="mc-lab__stage mc-sgd__stage">
+      <figure class="mc-lab__figure">
+        <div class="mc-lab__canvas-wrap">
+          <canvas class="mc-sgd__plot" role="img" aria-label="二维二次损失函数的等高线与下降轨迹：虚线为全梯度下降，实线为随机梯度下降。"></canvas>
+        </div>
+        <figcaption class="mc-lab__legend">
+          <span><i class="mc-swatch mc-swatch--sgd"></i>随机梯度下降</span>
+          <span><i class="mc-swatch mc-swatch--full"></i>全梯度下降</span>
+          <span><i class="mc-swatch mc-swatch--optimum"></i>最优点</span>
+        </figcaption>
+      </figure>
+      <div class="mc-sgd__panel">
+        <div class="mc-lab__controls">
+          <label class="mc-range">
+            <span>学习率 η <output data-sgd-eta-out>0.12</output></span>
+            <input type="range" min="0.02" max="0.30" step="0.01" value="0.12" data-sgd-eta aria-label="学习率">
+          </label>
+          <fieldset class="mc-segmented">
+            <legend>批量大小 B（每步抽样数）</legend>
+            <div class="mc-segmented__options">
+              <button type="button" data-sgd-batch="1" aria-pressed="false">1</button>
+              <button type="button" data-sgd-batch="4" aria-pressed="true">4</button>
+              <button type="button" data-sgd-batch="16" aria-pressed="false">16</button>
+              <button type="button" data-sgd-batch="64" aria-pressed="false">64</button>
+            </div>
+          </fieldset>
+          <div class="mc-lab__buttons">
+            <button type="button" class="mc-btn mc-btn--primary" data-sgd-toggle>开始</button>
+            <button type="button" class="mc-btn" data-sgd-step>单步</button>
+            <button type="button" class="mc-btn" data-sgd-reset>重置</button>
+          </div>
+        </div>
+        <dl class="mc-sgd__readout">
+          <div class="mc-stat"><dt>迭代步数 t</dt><dd><output data-sgd-step-out>0</output></dd></div>
+          <div class="mc-stat"><dt>随机梯度损失</dt><dd><output data-sgd-loss>—</output></dd></div>
+          <div class="mc-stat"><dt>全梯度损失</dt><dd><output data-sgd-full-loss>—</output></dd></div>
+          <div class="mc-stat"><dt>到最优点的距离</dt><dd><output data-sgd-distance>—</output></dd></div>
+        </dl>
+        <div class="mc-sgd__grad">
+          <div><span>真实梯度 ∇L(θ)</span><code data-sgd-true>—</code></div>
+          <div><span>本步随机估计 g<sub>B</sub>(θ)</span><code data-sgd-est>—</code></div>
+          <p>两者在同一点计算；批量越大，估计的波动通常越小。</p>
+        </div>
+        <p class="mc-lab__status" data-sgd-status role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+</section>
+<p>在强化学习中，策略梯度方法（例如 REINFORCE）也使用同样的思路：用一次采样回合中的累积回报估计策略梯度，再对策略参数做随机梯度更新。</p>
 <h2 id="在强化学习中的应用" class="headerLink">
     <a href="#%e5%9c%a8%e5%bc%ba%e5%8c%96%e5%ad%a6%e4%b9%a0%e4%b8%ad%e7%9a%84%e5%ba%94%e7%94%a8" class="header-mark" aria-label="Header mark for '在强化学习中的应用'"></a>在强化学习中的应用</h2><p>强化学习中的策略评估与控制，都可以用蒙特卡洛的方法来做。</p>
 <h3 id="蒙特卡洛预测" class="headerLink">
@@ -271,14 +394,7 @@
 </tbody>
 </table>
 <h2 id="小结" class="headerLink">
-    <a href="#%e5%b0%8f%e7%bb%93" class="header-mark" aria-label="Header mark for '小结'"></a>小结</h2><p>蒙特卡洛方法的共同点，是把难以直接计算的量变成可以反复抽样的随机试验：频率逼近概率，样本均值逼近期望。在强化学习里，它提供了最直接的价值估计方式：不需要环境模型，让智能体实际运行，用回报的平均值估计状态价值，再据此改进策略。它的可靠性来自可以重复、可以检查的估计过程；收敛速度受 $1/\sqrt{N}$ 的限制，这也是后续方法想要解决的效率问题。</p>
-<h2 id="自测与参考答案" class="headerLink">
-    <a href="#%e8%87%aa%e6%b5%8b%e4%b8%8e%e5%8f%82%e8%80%83%e7%ad%94%e6%a1%88" class="header-mark" aria-label="Header mark for '自测与参考答案'"></a>自测与参考答案</h2><p><strong>思考 1：</strong> 在一个面积为 $S$ 的矩形内均匀撒点 $n$ 个，其中有 $m$ 个落在矩形内一个面积未知的不规则图形中。写出该图形面积的蒙特卡洛估计式。</p>
-<p><strong>参考答案：</strong> 点落入图形的概率等于面积之比 $A/S$，命中频率 $m/n$ 是它的估计，因此图形面积可估计为 $S \cdot m/n$。</p>
-<p><strong>思考 2：</strong> 为什么样本量增加 100 倍，估计精度大约只提高 10 倍？</p>
-<p><strong>参考答案：</strong> 样本均值的标准差与 $1/\sqrt{N}$ 成正比。$N$ 变为原来的 100 倍时，标准差变为原来的 $1/10$，所以精度只提高约 10 倍。</p>
-<p><strong>思考 3：</strong> 蒙特卡洛预测如何估计状态价值 $V^{\pi}(s)$？它与动态规划有什么区别？</p>
-<p><strong>参考答案：</strong> 按策略 $\pi$ 运行完整回合，记录每次访问状态 $s$ 之后的回报并取平均，作为该状态价值的估计。动态规划需要知道环境转移概率，蒙特卡洛方法只需要采样得到的完整回合；它的估计无偏，但方差较大，并且要等回合结束才能更新。</p></div>
+    <a href="#%e5%b0%8f%e7%bb%93" class="header-mark" aria-label="Header mark for '小结'"></a>小结</h2><p>蒙特卡洛方法的共同点，是把难以直接计算的量变成可以反复抽样的随机试验：频率逼近概率，样本均值逼近期望。在强化学习里，它提供了最直接的价值估计方式：不需要环境模型，让智能体实际运行，用回报的平均值估计状态价值，再据此改进策略。它的可靠性来自可以重复、可以检查的估计过程；收敛速度受 $1/\sqrt{N}$ 的限制，这也是后续方法想要解决的效率问题。</p></div>
 
         <div class="sponsor print:tw-hidden">
         <div class="sponsor-avatar"><img   src="/imgs/stars/globular-cluster.png"     ></div><p class="sponsor-bio"><em>如果你觉得这篇文章对你有所帮助，欢迎赞赏~</em></p><a href="" title="Sponsor" target="_blank" class="sponsor-button" rel="noopener noreferrer">
