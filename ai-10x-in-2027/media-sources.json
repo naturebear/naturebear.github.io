@@ -1,0 +1,103 @@
+{
+  "source_page": "https://blog.eladgil.com/p/ai-10x-in-2027",
+  "source_post": "https://x.com/eladgil/article/2133665154470683001",
+  "images": [
+    {
+      "file": "pics/01-math-problems-since-2000.jpeg",
+      "source": "https://substack-post-media.s3.amazonaws.com/public/images/4f780e9c-1a0b-490b-aaa8-5d6f6b075dc5_1408x1408.jpeg",
+      "width": 1408,
+      "height": 1408,
+      "frames": 1,
+      "format": "JPEG"
+    },
+    {
+      "file": "pics/02-capability-communication-diffusion.png",
+      "source": "https://substack-post-media.s3.amazonaws.com/public/images/966d9ac4-1b2c-46a2-bbad-2c928daf534c_1634x874.png",
+      "width": 1634,
+      "height": 874,
+      "frames": 1,
+      "format": "PNG"
+    },
+    {
+      "file": "pics/03-months-to-1b-arr.jpeg",
+      "source": "https://substack-post-media.s3.amazonaws.com/public/images/5fa7a3fd-4ef4-45d5-abb7-df4131151d6e_1070x839.jpeg",
+      "width": 1070,
+      "height": 839,
+      "frames": 1,
+      "format": "JPEG"
+    },
+    {
+      "file": "pics/04-ai-usage-frontier-vs-median.png",
+      "source": "https://substack-post-media.s3.amazonaws.com/public/images/7fc175b3-4ee3-4c3e-b70b-fb19ff75f82e_1578x938.png",
+      "width": 1578,
+      "height": 938,
+      "frames": 1,
+      "format": "PNG"
+    },
+    {
+      "file": "pics/05-capability-score-aeci.jpeg",
+      "source": "https://substack-post-media.s3.amazonaws.com/public/images/e1c0851a-7293-4500-aea0-2601f29a308d_1080x920.jpeg",
+      "width": 1080,
+      "height": 920,
+      "frames": 1,
+      "format": "JPEG"
+    },
+    {
+      "file": "pics/06-unsanctioned-message-board.jpeg",
+      "source": "https://substack-post-media.s3.amazonaws.com/public/images/d6df7e0d-60a2-49b1-8121-e2d811613f23_800x450.jpeg",
+      "width": 800,
+      "height": 450,
+      "frames": 1,
+      "format": "JPEG"
+    },
+    {
+      "file": "pics/07-estimated-cyber-incidents.jpeg",
+      "source": "https://substack-post-media.s3.amazonaws.com/public/images/2a7af180-4de2-4fdb-a7f7-f907d32cbf12_1408x1408.jpeg",
+      "width": 1408,
+      "height": 1408,
+      "frames": 1,
+      "format": "JPEG"
+    },
+    {
+      "file": "pics/08-employee-agent-hours-aeci.jpeg",
+      "source": "https://substack-post-media.s3.amazonaws.com/public/images/78130635-c9ad-4d4f-9287-feb4fbd3e916_1568x723.jpeg",
+      "width": 1568,
+      "height": 723,
+      "frames": 1,
+      "format": "JPEG"
+    },
+    {
+      "file": "pics/09-claude-conjectures.jpeg",
+      "source": "https://substack-post-media.s3.amazonaws.com/public/images/abe358d4-8a3a-405a-aae4-546aea969d3b_1459x1067.jpeg",
+      "width": 1459,
+      "height": 1067,
+      "frames": 1,
+      "format": "JPEG"
+    },
+    {
+      "file": "pics/10-biomedical-fraud-slide.jpeg",
+      "source": "https://substack-post-media.s3.amazonaws.com/public/images/0f911669-491a-4eee-ae49-d38e16409d92_2432x1506.jpeg",
+      "width": 2432,
+      "height": 1506,
+      "frames": 1,
+      "format": "JPEG"
+    },
+    {
+      "file": "pics/11-supabase-vs-neon.png",
+      "source": "https://substack-post-media.s3.amazonaws.com/public/images/2c0385a8-5115-4426-9c93-58cc7dfcec91_2302x1570.png",
+      "width": 2302,
+      "height": 1570,
+      "frames": 1,
+      "format": "PNG"
+    },
+    {
+      "file": "pics/12-openrouter-agentic-share.png",
+      "source": "https://substack-post-media.s3.amazonaws.com/public/images/987e8286-4fe8-4327-9a34-8de9769011d6_1948x1230.png",
+      "width": 1948,
+      "height": 1230,
+      "frames": 1,
+      "format": "PNG"
+    }
+  ],
+  "checked_date": "2026-12-20"
+}

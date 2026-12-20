@@ -4,9 +4,21 @@
         <link>https://naturebear.github.io/</link>
         <description>💻 📙 🎱 🛹 🎯 🎦 🏝️</description>
         <generator>Hugo -- gohugo.io</generator><language>zh-CN</language><managingEditor>edsiward100@163.com (ziran)</managingEditor>
-            <webMaster>edsiward100@163.com (ziran)</webMaster><lastBuildDate>Wed, 09 Dec 2026 12:00:00 &#43;0800</lastBuildDate>
+            <webMaster>edsiward100@163.com (ziran)</webMaster><lastBuildDate>Sun, 20 Dec 2026 00:00:00 &#43;0800</lastBuildDate>
             <atom:link href="https://naturebear.github.io/index.xml" rel="self" type="application/rss+xml" />
         <item>
+    <title>2027 年 AI 还要再快十倍：读 Elad Gil《AI 10X in 2027》</title>
+    <link>https://naturebear.github.io/ai-10x-in-2027/</link>
+    <pubDate>Sun, 20 Dec 2026 00:00:00 &#43;0800</pubDate><author>
+        <name>ziran</name>
+    </author><guid>https://naturebear.github.io/ai-10x-in-2027/</guid>
+    <description><![CDATA[<p>2026 年 12 月 17 日（美国时间），硅谷投资人 Elad Gil 在 X 发布长文《AI 10X acceleration in 2027》；随后，他在个人博客刊出题为《AI 10X in 2027》的全文（页面标注 12 月 18 日）。文章一开头，作者先给读者打了预防针：这只是“一些随想和预测”，以眼下变化的速度和不确定性，“其中很多很可能是错的”。</p>
+<p>即便这样，它仍值得细读。全文由二十来个短小节和 12 张图表组成，反复讨论的是同一种“快”：模型能力在指数级叠加，而人对它的理解、讨论和采用，只能以线性的速度推进。这个速度差，带来了 Gil 说的两个缺口、三种人群，以及一串关于 2027 年的判断。</p>
+<p>Gil 是连续创业者、天使投资人：早年在 Google 参与组建移动团队，后在 Twitter 任企业战略副总裁，联合创办了健康科技公司 Color Health，著有《高增长手册》（High Growth Handbook，见<a href="https://growth.eladgil.com/book/introduction/elad-gil/" target="_blank" rel="noopener noreferrer">作者简介</a>）；他也是 Anthropic、Perplexity、Cognition 等 AI 公司的早期投资人。这个身份提醒我们，文中的判断既来自公开数据与一线观察，也带着一个深度参与者的视角和立场。</p>
+<aside class="article-block article-block--term">
+<p><strong>术语：</strong> 原文反复出现的 <strong>RSI</strong> 是“递归自我改进”（recursive self-improvement）的缩写，指模型参与构建下一代模型。Gil 把当前阶段称为<strong>弱 RSI</strong>：模型承担越来越多研发工作，但人仍在设定目标、提供反馈和把关；他引用 Ali Ghodsi 的四条标准来说明什么才算<strong>强 RSI</strong>（见第 8 节）。文中还用到 <strong>token</strong>（模型处理文本的计量单位，这里也指模型调用量）、<strong>SOTA</strong>（state of the art，当前最强水平）、<strong>evals</strong>（评测）等词，均在首次出现处随文解释。</p>
+</aside>]]></description>
+</item><item>
     <title>AI 写起文章像电梯音乐，却是个好编辑</title>
     <link>https://naturebear.github.io/slop-machine-editor/</link>
     <pubDate>Wed, 09 Dec 2026 12:00:00 &#43;0800</pubDate><author>
