@@ -37,9 +37,9 @@ $$G_t = R_{t+1} + \gamma R_{t+2} + \gamma^2 R_{t+3} + \cdots$$
 
 在策略 $\pi$ 下，状态价值函数与动作价值函数分别定义为：
 
-$$V^\pi(s) = \mathbb{E}_\pi\!\left[G_t \mid S_t = s\right]$$
+$$V^\pi(s) = \mathbb{E}_\pi\left[G_t \mid S_t = s\right]$$
 
-$$Q^\pi(s,a) = \mathbb{E}_\pi\!\left[G_t \mid S_t = s, A_t = a\right]$$
+$$Q^\pi(s,a) = \mathbb{E}_\pi\left[G_t \mid S_t = s, A_t = a\right]$$
 
 它们满足贝尔曼期望方程，即“当前价值 = 即时奖励 + 折扣后的后继价值”：
 
