@@ -4,7 +4,16 @@
         <link>https://naturebear.github.io/categories/%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/</link>
         <description>学习笔记 - 分类 - natural site</description>
         <generator>Hugo -- gohugo.io</generator><language>zh-CN</language><managingEditor>edsiward100@163.com (ziran)</managingEditor>
-            <webMaster>edsiward100@163.com (ziran)</webMaster><lastBuildDate>Mon, 21 Dec 2026 00:40:00 &#43;0800</lastBuildDate><atom:link href="https://naturebear.github.io/categories/%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" rel="self" type="application/rss+xml" /><item>
+            <webMaster>edsiward100@163.com (ziran)</webMaster><lastBuildDate>Tue, 22 Dec 2026 13:12:52 &#43;0800</lastBuildDate><atom:link href="https://naturebear.github.io/categories/%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" rel="self" type="application/rss+xml" /><item>
+    <title>强化学习：时间差分（TD）算法</title>
+    <link>https://naturebear.github.io/rl-temporal-difference/</link>
+    <pubDate>Tue, 22 Dec 2026 13:12:52 &#43;0800</pubDate><author>
+        <name>ziran</name>
+    </author><guid>https://naturebear.github.io/rl-temporal-difference/</guid>
+    <description><![CDATA[<p>周六早上8点，开车从南京出发，经常州、无锡、苏州，前往上海。导航显示“预计 12:25 到达”。开到常州时，显示“预计 12:20 到达”。再开到苏州时，显示“预计 12:10 到达”……</p>
+<p>导航一直在修正自己的判断：<strong>每走完一段路，就用“这一段实际花掉的时间”，加上“对下一站剩余时间的重新估计”，修正上一站的判断。</strong></p>
+<p>这个朴素的动作，正是强化学习里大名鼎鼎的<strong>时间差分（Temporal Difference，TD）</strong>算法的核心。下面我们就把这次驾驶从头到尾走一遍，看看一条公式如何让导航“猜”得越来越准。</p>]]></description>
+</item><item>
     <title>强化学习：马尔可夫决策过程（MDP）</title>
     <link>https://naturebear.github.io/markov-decision-process/</link>
     <pubDate>Mon, 21 Dec 2026 00:40:00 &#43;0800</pubDate><author>
