@@ -245,16 +245,7 @@
   </ul>
 </nav></div>
             </div><div class="content" id="content"><p class="standfirst">时间差分（TD）算法是强化学习中价值学习的核心算法之一，也为理解大脑如何学习价值提供了重要的计算框架：它的核心概念 TD 误差，与中脑多巴胺神经元编码的奖励预测误差高度吻合 —— 结果好于预期时放电增强，差于预期时放电减弱。</p><p>周六早上8点，开车从南京出发，经常州、无锡、苏州，前往上海。导航显示“预计 12:25 到达”。开到常州时，显示“预计 12:20 到达”。再开到苏州时，显示“预计 12:10 到达”……</p>
-<p><img
-  src="/rl-temporal-difference/pics/td-navigation.jpg"
-  srcset="/rl-temporal-difference/pics/td-navigation_hu3d7bfea8b000b42093d92956a7127272_113197_800x0_resize_q75_h2_box.webp 800w, /rl-temporal-difference/pics/td-navigation_hu3d7bfea8b000b42093d92956a7127272_113197_0x0_q75_h2_.webp 1200w"
-  sizes="(max-width: 680px) calc(100vw - 2rem), (max-width: 1000px) 80vw, 800px"
-  width="1200"
-  height="675"
-  alt="从南京到上海的自驾导航示意：每走完一段路，导航都会修正对剩余用时的预测"
-  loading="lazy"
-  decoding="async"
-></p>
+<img src="pics/td-navigation.svg" alt="从南京到上海的自驾导航循环动画：小车依次经过南京、常州、无锡、苏州、上海，导航在每一站修正对剩余用时的预测" width="1200" height="675" loading="lazy" decoding="async">
 <p>导航一直在修正自己的判断：<strong>每走完一段路，就用“这一段实际花掉的时间”，加上“对下一站剩余时间的重新估计”，修正上一站的判断。</strong></p>
 <p>这个朴素的动作，正是强化学习里大名鼎鼎的<strong>时间差分（Temporal Difference，TD）</strong>算法的核心。下面我们就把这次驾驶从头到尾走一遍，看看一条公式如何让导航“猜”得越来越准。</p>
 <h2 id="从南京到上海" class="headerLink">

@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-labelledby="title desc">
+  <title id="title">从南京到上海的自驾导航循环动画</title>
+  <desc id="desc">一辆小车沿着沪宁路线依次经过南京、常州、无锡、苏州，最后抵达上海；每经过一站，路线就向前点亮一段。</desc>
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1730"/>
+      <stop offset="1" stop-color="#1b3259"/>
+    </linearGradient>
+    <radialGradient id="endWarm" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffb15c" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#ffb15c" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="lineGlow" x="-20%" y="-60%" width="140%" height="220%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="carGlow" x="-120%" y="-120%" width="340%" height="340%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- 画布 -->
+  <rect width="1200" height="675" rx="32" fill="url(#bg)"/>
+  <rect x="1" y="1" width="1198" height="673" rx="31" fill="none" stroke="#ffffff" stroke-opacity="0.08" stroke-width="2"/>
+
+  <!-- 夜空点缀 -->
+  <g fill="#cfe0ff">
+    <circle cx="96" cy="146" r="1.8" opacity="0.5"/>
+    <circle cx="215" cy="112" r="1.3" opacity="0.35"/>
+    <circle cx="356" cy="196" r="2" opacity="0.4"/>
+    <circle cx="482" cy="122" r="1.4" opacity="0.35"/>
+    <circle cx="612" cy="226" r="1.8" opacity="0.3"/>
+    <circle cx="742" cy="134" r="1.4" opacity="0.45"/>
+    <circle cx="884" cy="196" r="1.8" opacity="0.3"/>
+    <circle cx="972" cy="126" r="1.5" opacity="0.4"/>
+    <circle cx="1112" cy="222" r="2" opacity="0.35"/>
+    <circle cx="1108" cy="542" r="1.6" opacity="0.3"/>
+    <circle cx="560" cy="570" r="1.5" opacity="0.28"/>
+    <circle cx="292" cy="552" r="1.6" opacity="0.3"/>
+  </g>
+
+  <!-- 终点暖光 -->
+  <circle cx="1040" cy="370" r="240" fill="url(#endWarm)"/>
+
+  <!-- 左上角标签 -->
+  <g font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif">
+    <rect x="64" y="52" width="218" height="48" rx="24" fill="#ffffff" fill-opacity="0.07" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1.5"/>
+    <circle cx="94" cy="76" r="6" fill="#ffb15c">
+      <animate attributeName="opacity" values="1;0.35;1" dur="2.4s" repeatCount="indefinite"/>
+    </circle>
+    <text x="110" y="83" font-size="20" fill="#dce7fa" letter-spacing="0.5">导航持续修正</text>
+  </g>
+
+  <!-- 路线底层 -->
+  <path d="M 140 410 L 370 360 L 590 390 L 800 340 L 1040 370"
+        fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="20"
+        stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 140 410 L 370 360 L 590 390 L 800 340 L 1040 370"
+        fill="none" stroke="#8fb0de" stroke-opacity="0.45" stroke-width="2.5"
+        stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 18"/>
+
+  <!-- 已行驶路线：随小车前进逐渐点亮，9 秒一循环 -->
+  <path d="M 140 410 L 370 360 L 590 390 L 800 340 L 1040 370" pathLength="100"
+        fill="none" stroke="#ffb15c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"
+        stroke-dasharray="100 100" stroke-dashoffset="100" filter="url(#lineGlow)">
+    <animate attributeName="stroke-dashoffset" values="100;0;0" keyTimes="0;0.94;1" dur="9s" repeatCount="indefinite"/>
+  </path>
+
+  <!-- 五个站点：南京 -> 常州 -> 无锡 -> 苏州 -> 上海 -->
+  <g font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="23" font-weight="600" fill="#e6eefc" text-anchor="middle">
+
+    <!-- 南京（起点） -->
+    <g>
+      <text x="140" y="470">南京</text>
+      <circle cx="140" cy="410" r="11" fill="#ffb15c"/>
+      <circle cx="140" cy="410" r="11" fill="none" stroke="#ffd28f" stroke-width="3" opacity="0">
+        <animate attributeName="r" values="11;11;38;38" keyTimes="0;0.005;0.09;1" dur="9s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0.8;0;0;0" keyTimes="0;0.005;0.09;0.095;1" dur="9s" repeatCount="indefinite"/>
+      </circle>
+    </g>
+
+    <!-- 常州 -->
+    <g>
+      <text x="370" y="424">常州</text>
+      <circle cx="370" cy="360" r="11" fill="#0b1730" stroke="#8fb0de" stroke-width="4"/>
+      <circle cx="370" cy="360" r="11" fill="#ffb15c" opacity="0">
+        <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.247;0.262;0.965;1" dur="9s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="370" cy="360" r="11" fill="none" stroke="#ffd28f" stroke-width="3" opacity="0">
+        <animate attributeName="r" values="11;11;36;36" keyTimes="0;0.257;0.337;1" dur="9s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0;0.75;0;0" keyTimes="0;0.251;0.257;0.337;1" dur="9s" repeatCount="indefinite"/>
+      </circle>
+    </g>
+
+    <!-- 无锡 -->
+    <g>
+      <text x="590" y="454">无锡</text>
+      <circle cx="590" cy="390" r="11" fill="#0b1730" stroke="#8fb0de" stroke-width="4"/>
+      <circle cx="590" cy="390" r="11" fill="#ffb15c" opacity="0">
+        <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.49;0.505;0.965;1" dur="9s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="590" cy="390" r="11" fill="none" stroke="#ffd28f" stroke-width="3" opacity="0">
+        <animate attributeName="r" values="11;11;36;36" keyTimes="0;0.5;0.58;1" dur="9s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0;0.75;0;0" keyTimes="0;0.494;0.5;0.58;1" dur="9s" repeatCount="indefinite"/>
+      </circle>
+    </g>
+
+    <!-- 苏州 -->
+    <g>
+      <text x="800" y="404">苏州</text>
+      <circle cx="800" cy="340" r="11" fill="#0b1730" stroke="#8fb0de" stroke-width="4"/>
+      <circle cx="800" cy="340" r="11" fill="#ffb15c" opacity="0">
+        <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.726;0.741;0.965;1" dur="9s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="800" cy="340" r="11" fill="none" stroke="#ffd28f" stroke-width="3" opacity="0">
+        <animate attributeName="r" values="11;11;36;36" keyTimes="0;0.736;0.816;1" dur="9s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0;0.75;0;0" keyTimes="0;0.73;0.736;0.816;1" dur="9s" repeatCount="indefinite"/>
+      </circle>
+    </g>
+
+    <!-- 上海（终点） -->
+    <g>
+      <text x="1040" y="434" font-size="25" fill="#fff1d6">上海</text>
+      <circle cx="1040" cy="370" r="11" fill="#0b1730" stroke="#ffd28f" stroke-width="4"/>
+      <circle cx="1040" cy="370" r="11" fill="#ffb15c" opacity="0">
+        <animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.93;0.945;1" dur="9s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="1040" cy="370" r="11" fill="none" stroke="#ffd28f" stroke-width="3" opacity="0">
+        <animate attributeName="r" values="11;11;42;42" keyTimes="0;0.94;1;1" dur="9s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0;0.85;0;0" keyTimes="0;0.934;0.94;0.998;1" dur="9s" repeatCount="indefinite"/>
+      </circle>
+    </g>
+  </g>
+
+  <!-- 小车：沿路线循环行驶（俯视图） -->
+  <g filter="url(#carGlow)">
+    <g>
+      <animateMotion dur="9s" repeatCount="indefinite" rotate="auto"
+                     path="M 140 410 L 370 360 L 590 390 L 800 340 L 1040 370"/>
+      <animate attributeName="opacity" values="0;1;1;1;0" keyTimes="0;0.025;0.89;0.935;1" dur="9s" repeatCount="indefinite"/>
+      <ellipse cx="0" cy="0" rx="42" ry="30" fill="#ffb15c" opacity="0.2"/>
+      <rect x="-28" y="-15" width="56" height="30" rx="14" fill="#ffb15c"/>
+      <rect x="-21" y="-10" width="8" height="20" rx="3" fill="#ffdba9" opacity="0.7"/>
+      <rect x="7" y="-10" width="12" height="20" rx="4" fill="#142745"/>
+      <circle cx="23" cy="-8" r="3" fill="#fff6d6"/>
+      <circle cx="23" cy="8" r="3" fill="#fff6d6"/>
+      <rect x="-28" y="-11" width="3.5" height="7" rx="1.5" fill="#ff6f61"/>
+      <rect x="-28" y="4" width="3.5" height="7" rx="1.5" fill="#ff6f61"/>
+    </g>
+  </g>
+</svg>
