@@ -11,7 +11,7 @@
         <name>ziran</name>
     </author><guid>https://naturebear.github.io/rl-temporal-difference/</guid>
     <description><![CDATA[<p>周六早上8点，开车从南京出发，经常州、无锡、苏州，前往上海。导航显示“预计 12:25 到达”。开到常州时，显示“预计 12:20 到达”。再开到苏州时，显示“预计 12:10 到达”……</p>
-<img src="pics/td-navigation.svg" alt="从南京到上海的自驾导航循环动画：小车依次经过南京、常州、无锡、苏州、上海，导航在每一站修正对剩余用时的预测" width="1200" height="675" loading="lazy" decoding="async">
+<img src="pics/td-navigation.svg" alt="从南京到上海的自驾导航循环动画：小车依次经过南京、常州、无锡、苏州、上海，预计到达时间从 12:25 更新为 12:20、12:10，最终抵达上海" width="1200" height="675" loading="lazy" decoding="async">
 <p>导航一直在修正自己的判断：<strong>每走完一段路，就用“这一段实际花掉的时间”，加上“对下一站剩余时间的重新估计”，修正上一站的判断。</strong></p>
 <p>这个朴素的动作，正是强化学习里大名鼎鼎的<strong>时间差分（Temporal Difference，TD）</strong>算法的核心。下面我们就把这次驾驶从头到尾走一遍，看看一条公式如何让导航“猜”得越来越准。</p>]]></description>
 </item><item>
